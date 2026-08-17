@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/broadsheet-e65024b6-c5a3-49ad-9200-05560853345d/styles.css">
+<script src="_ds/broadsheet-e65024b6-c5a3-49ad-9200-05560853345d/_ds_bundle.js"></script>
+<style>
+  body { margin: 0; background: var(--color-bg); }
+  input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  input[type=number] { -moz-appearance: textfield; }
+  a { color: var(--color-accent); }
+  a:hover { color: var(--color-accent-600); }
+  button { font-family: inherit; }
+</style>
+</helmet>
+<div style="min-height:100vh;background:var(--color-bg);color:var(--color-text);font-family:var(--font-body);font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent">
+  <div style="max-width:560px;margin:0 auto;padding:14px 16px 112px">
+
+    <div style="display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--color-text);padding-bottom:7px">
+      <div style="font-family:var(--font-heading);font-weight:600;font-size:23px;letter-spacing:-0.02em">Diário</div>
+      <div style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;opacity:.55">Dieta · Treino · Peso</div>
+      <button class="btn btn-ghost" style="margin-left:auto;font-size:13px" onClick="{{ act.settings }}">Ajustes</button>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:6px;padding:9px 0 11px;border-bottom:1px solid var(--color-divider)">
+      <button class="btn btn-secondary" style="min-width:44px;min-height:40px;font-size:16px" onClick="{{ act.prev }}">←</button>
+      <div style="flex:1;text-align:center">
+        <div style="font-family:var(--font-heading);font-size:17px">{{ dateRel }}</div>
+        <div style="font-size:11px;opacity:.55">{{ dateLabel }}</div>
+      </div>
+      <button class="btn btn-secondary" style="min-width:44px;min-height:40px;font-size:16px" onClick="{{ act.next }}">→</button>
+    </div>
+
+    <sc-if value="{{ isHoje }}" hint-placeholder-val="{{ true }}">
+      <div>
+        <div style="margin-top:18px">
+          <div style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;opacity:.55">Balanço estimado</div>
+          <div style="display:flex;align-items:baseline;gap:10px;margin-top:2px">
+            <div style="font-family:var(--font-heading);font-size:46px;line-height:0.95;letter-spacing:-0.03em">{{ bal.value }}</div>
+            <div style="font-size:16px;font-family:var(--font-heading)">{{ bal.label }}</div>
+          </div>
+          <div style="font-size:11px;opacity:.55;margin-top:4px;text-wrap:pretty">{{ bal.note }}</div>
+        </div>
+
+        <div style="margin-top:20px">
+          <div style="display:flex;align-items:baseline;gap:8px">
+            <div style="font-family:var(--font-heading);font-size:15px">Calorias</div>
+            <div style="margin-left:auto;font-size:15px">{{ cal.done }} <span style="opacity:.5">/ {{ cal.goal }}</span></div>
+          </div>
+          <div style="display:flex;height:12px;margin-top:6px;background:color-mix(in srgb, var(--color-text) 11%, transparent);border-radius:2px;overflow:hidden">
+            <div style="height:100%;background:var(--color-accent);width:{{ cal.pct }}%"></div>
+            <div style="height:100%;background:var(--color-accent-2);width:{{ cal.over }}%"></div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:5px;font-size:11.5px;opacity:.7">
+            <div>{{ cal.leftLabel }}</div>
+            <div style="margin-left:auto">{{ cal.goalNote }}</div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px">
+          <div style="display:flex;align-items:baseline;gap:8px">
+            <div style="font-family:var(--font-heading);font-size:15px">Proteína</div>
+            <div style="margin-left:auto;font-size:15px">{{ prot.done }} <span style="opacity:.5">/ {{ prot.goal }} g</span></div>
+          </div>
+          <div style="display:flex;height:12px;margin-top:6px;background:color-mix(in srgb, var(--color-text) 11%, transparent);border-radius:2px;overflow:hidden">
+            <div style="height:100%;background:var(--color-accent);width:{{ prot.pct }}%"></div>
+            <div style="height:100%;background:var(--color-accent-2);width:{{ prot.over }}%"></div>
+          </div>
+          <div style="font-size:11.5px;opacity:.7;margin-top:5px">{{ prot.leftLabel }}</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:18px;background:var(--color-divider)">
+          <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="6">
+            <button onClick="{{ t.onTap }}" style="background:var(--color-bg);border:0;color:inherit;font:inherit;text-align:left;padding:10px 8px;cursor:pointer">
+              <div style="font-size:9.5px;letter-spacing:0.1em;text-transform:uppercase;opacity:.55">{{ t.k }}</div>
+              <div style="font-family:var(--font-heading);font-size:20px;line-height:1.15;margin-top:2px">{{ t.v }}</div>
+              <div style="font-size:10.5px;opacity:.5">{{ t.sub }}</div>
+            </button>
+          </sc-for>
+        </div>
+
+        <sc-if value="{{ dblNote }}">
+          <div style="margin-top:10px;font-size:11.5px;color:var(--color-accent-700);text-wrap:pretty">{{ dblNoteText }}</div>
+        </sc-if>
+
+        <button class="btn btn-primary btn-block" style="min-height:58px;font-size:17px;margin-top:18px" onClick="{{ act.quick }}">Registro rápido</button>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+          <button class="btn btn-secondary" style="min-height:52px" onClick="{{ act.food }}">Adicionar alimento</button>
+          <button class="btn btn-secondary" style="min-height:52px" onClick="{{ act.repeat }}">Repetir refeição</button>
+          <button class="btn btn-secondary" style="min-height:52px" onClick="{{ act.startWorkout }}">{{ workoutBtn }}</button>
+          <button class="btn btn-secondary" style="min-height:52px" onClick="{{ act.watch }}">Calorias do Watch</button>
+          <button class="btn btn-secondary" style="min-height:52px" onClick="{{ act.weight }}">Registrar peso</button>
+          <button class="btn btn-secondary" style="min-height:52px" onClick="{{ act.tennis }}">Aula de tênis</button>
+        </div>
+
+        <sc-if value="{{ showChecklist }}">
+          <div style="margin-top:22px">
+            <div style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;opacity:.55">{{ missTitle }}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+              <sc-for list="{{ missing }}" as="mi" hint-placeholder-count="3">
+                <button class="btn btn-secondary" style="min-height:42px;font-size:13px" onClick="{{ mi.onTap }}">{{ mi.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <div style="margin-top:24px">
+          <div style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;opacity:.55;border-bottom:1px solid var(--color-divider);padding-bottom:6px">Refeições do dia</div>
+          <sc-for list="{{ mealDigest }}" as="m" hint-placeholder-count="4">
+            <button onClick="{{ m.onAdd }}" style="width:100%;display:flex;align-items:center;gap:10px;padding:10px 2px;background:transparent;border:0;border-bottom:1px solid color-mix(in srgb, var(--color-text) 8%, transparent);color:inherit;font:inherit;text-align:left;cursor:pointer">
+              <div style="flex:1;font-size:14.5px">{{ m.name }}</div>
+              <div style="font-size:12px;opacity:.6">{{ m.sub }}</div>
+              <div style="font-size:15px;opacity:.35">+</div>
+            </button>
+          </sc-for>
+          <div style="font-size:11.5px;opacity:.6;margin-top:8px">Média dos últimos 7 dias: {{ avg7.kcal }} kcal · {{ avg7.p }} g de proteína</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isAlim }}">
+      <div>
+        <div style="display:flex;gap:14px;align-items:baseline;margin-top:16px">
+          <div>
+            <div style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;opacity:.55">Restam</div>
+            <div style="font-family:var(--font-heading);font-size:34px;line-height:1">{{ cal.left }}</div>
+            <div style="font-size:11px;opacity:.55">kcal de {{ cal.goal }}</div>
+          </div>
+          <div>
+            <div style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;opacity:.55">Proteína</div>
+            <div style="font-family:var(--font-heading);font-size:34px;line-height:1">{{ prot.left }}</div>
+            <div style="font-size:11px;opacity:.55">g de {{ prot.goal }}</div>
+          </div>
+          <div style="margin-left:auto;text-align:right;font-size:11.5px;opacity:.6;line-height:1.6">
+            <div>{{ carbLine }}</div>
+            <div>{{ fatLine }}</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px">
+          <button class="btn btn-primary" style="min-height:52px" onClick="{{ act.food }}">Adicionar alimento</button>
+          <button class="btn btn-secondary" style="min-height:52px" onClick="{{ act.repeat }}">Refeições salvas</button>
+          <button class="btn btn-secondary" style="min-height:46px;font-size:13px" onClick="{{ act.copyDay }}">Copiar dia de ontem</button>
+          <button class="btn btn-secondary" style="min-height:46px;font-size:13px" onClick="{{ act.newFood }}">Cadastrar produto</button>
+        </div>
+
+        <sc-for list="{{ mealList }}" as="m" hint-placeholder-count="3">
+          <div style="margin-top:20px">
+            <div style="display:flex;align-items:baseline;gap:8px;border-bottom:1px solid var(--color-divider);padding-bottom:6px">
+              <div style="font-family:var(--font-heading);font-size:18px">{{ m.name }}</div>
+              <div style="margin-left:auto;font-size:12px;opacity:.6">{{ m.sub }}</div>
+            </div>
+            <sc-if value="{{ m.empty }}">
+              <div style="font-size:12px;opacity:.42;padding:9px 2px">Nada registrado</div>
+            </sc-if>
+            <sc-for list="{{ m.rows }}" as="r" hint-placeholder-count="2">
+              <button onClick="{{ r.onTap }}" style="width:100%;display:flex;align-items:center;gap:10px;padding:11px 2px;background:transparent;border:0;border-bottom:1px solid color-mix(in srgb, var(--color-text) 8%, transparent);color:inherit;font:inherit;text-align:left;cursor:pointer">
+                <div style="flex:1">
+                  <div style="font-size:14.5px">{{ r.name }}</div>
+                  <div style="font-size:11px;opacity:.55">{{ r.qty }}</div>
+                </div>
+                <div style="text-align:right">
+                  <div style="font-size:14.5px">{{ r.kcal }}</div>
+                  <div style="font-size:11px;opacity:.55">{{ r.p }} g P</div>
+                </div>
+              </button>
+            </sc-for>
+            <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+              <button class="btn btn-secondary" style="flex:1;min-height:44px" onClick="{{ m.onAdd }}">+ Alimento</button>
+              <button class="btn btn-ghost" style="font-size:12.5px" onClick="{{ m.onCopy }}">Copiar de ontem</button>
+              <button class="btn btn-ghost" style="font-size:12.5px" onClick="{{ m.onSave }}">Salvar refeição</button>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isTreino }}">
+      <div>
+        <sc-if value="{{ ses.none }}">
+          <div>
+            <div style="margin-top:18px">
+              <div style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;opacity:.55">Nenhum treino neste dia</div>
+              <button class="btn btn-primary btn-block" style="min-height:58px;font-size:17px;margin-top:10px" onClick="{{ act.repeatWorkout }}">Repetir último treino</button>
+              <div style="font-size:11.5px;opacity:.55;margin-top:6px">{{ lastWorkoutLabel }}</div>
+            </div>
+            <div style="margin-top:22px">
+              <div style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;opacity:.55;border-bottom:1px solid var(--color-divider);padding-bottom:6px">Fichas</div>
+              <sc-for list="{{ sheets }}" as="s" hint-placeholder-count="4">
+                <div style="display:flex;align-items:center;gap:6px;padding:9px 2px;border-bottom:1px solid color-mix(in srgb, var(--color-text) 8%, transparent)">
+                  <button onClick="{{ s.onStart }}" style="flex:1;background:transparent;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:6px 0">
+                    <div style="font-size:15px">{{ s.name }}</div>
+                    <div style="font-size:11px;opacity:.55">{{ s.sub }}</div>
+                  </button>
+                  <button class="btn btn-secondary" style="min-height:40px;font-size:12.5px" onClick="{{ s.onStart }}">Iniciar</button>
+                  <button class="btn btn-ghost" style="font-size:12.5px" onClick="{{ s.onEdit }}">Editar</button>
+                </div>
+              </sc-for>
+              <div style="display:flex;gap:8px;margin-top:10px">
+                <button class="btn btn-secondary" style="flex:1;min-height:46px" onClick="{{ act.newSheet }}">Nova ficha</button>
+                <button class="btn btn-secondary" style="flex:1;min-height:46px" onClick="{{ act.emptyWorkout }}">Treino livre</button>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ ses.on }}">
+          <div>
+            <div style="display:flex;align-items:baseline;gap:8px;margin-top:16px">
+              <div style="font-family:var(--font-heading);font-size:24px">{{ ses.name }}</div>
+              <div style="margin-left:auto;font-size:12px;opacity:.6">{{ ses.sub }}</div>
+            </div>
+            <sc-if value="{{ ses.doneTag }}">
+              <div style="margin-top:8px"><span class="tag tag-accent">Treino concluído</span></div>
+            </sc-if>
+
+            <sc-for list="{{ ses.ex }}" as="e" hint-placeholder-count="3">
+              <div style="margin-top:18px;border-top:1px solid var(--color-divider);padding-top:10px">
+                <div style="display:flex;align-items:baseline;gap:8px">
+                  <div style="font-family:var(--font-heading);font-size:17px">{{ e.name }}</div>
+                  <div style="font-size:11px;opacity:.5">{{ e.group }}</div>
+                  <button class="btn btn-ghost" style="margin-left:auto;font-size:12px" onClick="{{ e.onDel }}">Remover</button>
+                </div>
+                <div style="font-size:11.5px;opacity:.6;margin-top:2px">{{ e.hist }}</div>
+                <sc-for list="{{ e.sets }}" as="s" hint-placeholder-count="3">
+                  <div style="display:flex;align-items:center;gap:6px;margin-top:8px">
+                    <div style="width:22px;font-size:12px;opacity:.5">{{ s.n }}</div>
+                    <input class="input" type="number" inputMode="decimal" step="0.5" style="width:78px;min-height:46px;font-size:16px;text-align:center" value="{{ s.w }}" onChange="{{ s.onW }}">
+                    <div style="font-size:12px;opacity:.5">{{ e.unit }}</div>
+                    <div style="font-size:13px;opacity:.4">×</div>
+                    <input class="input" type="number" inputMode="numeric" style="width:70px;min-height:46px;font-size:16px;text-align:center" value="{{ s.r }}" onChange="{{ s.onR }}">
+                    <div style="font-size:12px;opacity:.5">rep</div>
+                    <button class="btn btn-secondary" style="margin-left:auto;min-width:46px;min-height:46px;font-size:15px" onClick="{{ s.onDone }}">{{ s.mark }}</button>
+                    <button class="btn btn-ghost" style="font-size:15px" onClick="{{ s.onDel }}">×</button>
+                  </div>
+                </sc-for>
+                <div style="display:flex;gap:8px;margin-top:10px">
+                  <button class="btn btn-primary" style="flex:1;min-height:48px" onClick="{{ e.onRepeat }}">{{ e.repeatLabel }}</button>
+                  <button class="btn btn-secondary" style="min-height:48px;font-size:13px" onClick="{{ e.onAddSet }}">+ Série</button>
+                </div>
+                <div style="font-size:11px;opacity:.5;margin-top:6px">{{ e.volLabel }}</div>
+              </div>
+            </sc-for>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px">
+              <button class="btn btn-secondary" style="min-height:50px" onClick="{{ act.exSel }}">+ Exercício</button>
+              <button class="btn btn-secondary" style="min-height:50px" onClick="{{ act.delWorkout }}">Excluir treino</button>
+            </div>
+            <button class="btn btn-primary btn-block" style="min-height:56px;font-size:16px" onClick="{{ act.finish }}">{{ ses.finishLabel }}</button>
+            <div style="font-size:11.5px;opacity:.6;margin-top:10px;text-wrap:pretty">{{ ses.volNote }}</div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isProg }}">
+      <div>
+        <div class="seg" style="display:grid;grid-template-columns:repeat(4,1fr);width:100%;margin-top:16px">
+          <label class="seg-opt" style="justify-content:center;min-height:44px"><input type="radio" name="rng" checked="{{ rg.a }}" onChange="{{ rg.onA }}">7 d</label>
+          <label class="seg-opt" style="justify-content:center;min-height:44px"><input type="radio" name="rng" checked="{{ rg.b }}" onChange="{{ rg.onB }}">30 d</label>
+          <label class="seg-opt" style="justify-content:center;min-height:44px"><input type="radio" name="rng" checked="{{ rg.c }}" onChange="{{ rg.onC }}">3 m</label>
+          <label class="seg-opt" style="justify-content:center;min-height:44px"><input type="radio" name="rng" checked="{{ rg.d }}" onChange="{{ rg.onD }}">Escolher</label>
+        </div>
+        <sc-if value="{{ rg.d }}">
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <div class="field" style="flex:1"><label>De</label><input class="input" type="date" style="min-height:44px" value="{{ rg.from }}" onChange="{{ rg.onFrom }}"></div>
+            <div class="field" style="flex:1"><label>Até</label><input class="input" type="date" style="min-height:44px" value="{{ rg.to }}" onChange="{{ rg.onTo }}"></div>
+          </div>
+        </sc-if>
+
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1px;margin-top:18px;background:var(--color-divider)">
+          <sc-for list="{{ pgTiles }}" as="t" hint-placeholder-count="8">
+            <div style="background:var(--color-bg);padding:11px 10px">
+              <div style="font-size:9.5px;letter-spacing:0.1em;text-transform:uppercase;opacity:.55">{{ t.k }}</div>
+              <div style="font-family:var(--font-heading);font-size:22px;line-height:1.15;margin-top:2px">{{ t.v }}</div>
+              <div style="font-size:10.5px;opacity:.5">{{ t.sub }}</div>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="margin-top:26px">
+          <div style="font-family:var(--font-heading);font-size:16px">Peso e média de 7 dias</div>
+          <div style="font-size:11px;opacity:.55;margin-bottom:6px">{{ ch1.note }}</div>
+          <svg viewBox="0 0 320 110" width="100%" style="display:block;overflow:visible">
+            <line x1="6" y1="100" x2="314" y2="100" stroke="var(--color-divider)" stroke-width="1"></line>
+            <path d="{{ ch1.ma }}" fill="none" stroke="var(--color-accent)" stroke-width="2.4" stroke-linejoin="round"></path>
+            <path d="{{ ch1.raw }}" fill="none" stroke="color-mix(in srgb, var(--color-text) 35%, transparent)" stroke-width="1" stroke-dasharray="3 3"></path>
+            <sc-for list="{{ ch1.pts }}" as="p" hint-placeholder-count="0">
+              <circle cx="{{ p.x }}" cy="{{ p.y }}" r="1.9" fill="var(--color-text)"></circle>
+            </sc-for>
+            <text x="6" y="12" font-size="9" fill="currentColor" opacity="0.55">{{ ch1.hi }}</text>
+            <text x="6" y="108" font-size="9" fill="currentColor" opacity="0.55">{{ ch1.lo }}</text>
+          </svg>
+        </div>
+
+        <div style="margin-top:26px">
+          <div style="font-family:var(--font-heading);font-size:16px">Calorias consumidas e meta</div>
+          <div style="font-size:11px;opacity:.55;margin-bottom:6px">{{ ch2.note }}</div>
+          <svg viewBox="0 0 320 110" width="100%" style="display:block;overflow:visible">
+            <sc-for list="{{ ch2.bars }}" as="b" hint-placeholder-count="0">
+              <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" fill="var(--color-accent)" opacity="0.85"></rect>
+            </sc-for>
+            <line x1="6" y1="{{ ch2.goalY }}" x2="314" y2="{{ ch2.goalY }}" stroke="var(--color-accent-2)" stroke-width="1.4" stroke-dasharray="4 3"></line>
+            <line x1="6" y1="100" x2="314" y2="100" stroke="var(--color-divider)" stroke-width="1"></line>
+            <text x="6" y="{{ ch2.labelY }}" font-size="9" fill="currentColor" opacity="0.55">meta {{ ch2.goal }}</text>
+          </svg>
+        </div>
+
+        <div style="margin-top:26px">
+          <div style="font-family:var(--font-heading);font-size:16px">Evolução de carga</div>
+          <select class="input" style="margin:6px 0;min-height:44px" value="{{ ch3.ex }}" onChange="{{ ch3.onEx }}">
+            <sc-for list="{{ ch3.options }}" as="o" hint-placeholder-count="3">
+              <option value="{{ o.id }}">{{ o.name }}</option>
+            </sc-for>
+          </select>
+          <div style="font-size:11px;opacity:.55;margin-bottom:6px">{{ ch3.note }}</div>
+          <svg viewBox="0 0 320 110" width="100%" style="display:block;overflow:visible">
+            <line x1="6" y1="100" x2="314" y2="100" stroke="var(--color-divider)" stroke-width="1"></line>
+            <path d="{{ ch3.path }}" fill="none" stroke="var(--color-accent)" stroke-width="2.4" stroke-linejoin="round"></path>
+            <sc-for list="{{ ch3.pts }}" as="p" hint-placeholder-count="0">
+              <circle cx="{{ p.x }}" cy="{{ p.y }}" r="2.2" fill="var(--color-text)"></circle>
+            </sc-for>
+            <text x="6" y="12" font-size="9" fill="currentColor" opacity="0.55">{{ ch3.hi }}</text>
+            <text x="6" y="108" font-size="9" fill="currentColor" opacity="0.55">{{ ch3.lo }}</text>
+          </svg>
+        </div>
+
+        <div style="margin-top:24px;font-size:11.5px;opacity:.6;text-wrap:pretty">Todos os valores de gasto e balanço são estimativas, não medições. Uma variação isolada de peso não indica ganho ou perda de gordura — use a média de 7 dias.</div>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--color-bg);border-top:2px solid var(--color-text)">
+    <div class="seg" style="max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);border:0;border-radius:0">
+      <label class="seg-opt" style="justify-content:center;min-height:60px;font-family:var(--font-heading);font-size:14px"><input type="radio" name="tabnav" checked="{{ nav.a }}" onChange="{{ nav.onA }}">Hoje</label>
+      <label class="seg-opt" style="justify-content:center;min-height:60px;font-family:var(--font-heading);font-size:14px"><input type="radio" name="tabnav" checked="{{ nav.b }}" onChange="{{ nav.onB }}">Comida</label>
+      <label class="seg-opt" style="justify-content:center;min-height:60px;font-family:var(--font-heading);font-size:14px"><input type="radio" name="tabnav" checked="{{ nav.c }}" onChange="{{ nav.onC }}">Treino</label>
+      <label class="seg-opt" style="justify-content:center;min-height:60px;font-family:var(--font-heading);font-size:14px"><input type="radio" name="tabnav" checked="{{ nav.d }}" onChange="{{ nav.onD }}">Progresso</label>
+    </div>
+  </div>
+
+  <sc-if value="{{ toast.on }}">
+    <div style="position:fixed;left:0;right:0;bottom:74px;z-index:60;display:flex;justify-content:center;padding:0 16px;pointer-events:none">
+      <div style="pointer-events:auto;display:flex;align-items:center;gap:12px;background:var(--color-neutral-900);color:var(--color-neutral-100);padding:10px 14px;border-radius:3px;box-shadow:var(--shadow-md);max-width:560px;width:100%">
+        <div style="flex:1;font-size:13px">{{ toast.m }}</div>
+        <sc-if value="{{ toast.canUndo }}">
+          <button onClick="{{ toast.onUndo }}" style="background:transparent;border:0;color:var(--color-accent-300);font:inherit;font-size:13px;cursor:pointer;padding:4px 2px">Desfazer</button>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ m.quick }}">
+    <div style="position:fixed;inset:0;z-index:70;background:color-mix(in srgb, var(--color-neutral-900) 55%, transparent);display:flex;align-items:flex-end;justify-content:center" onClick="{{ act.close }}">
+      <div style="width:min(560px,100%);max-height:94vh;overflow:auto;background:var(--color-bg);border-radius:6px 6px 0 0;padding:16px 16px 28px" onClick="{{ act.stop }}">
+        <div style="display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--color-text);padding-bottom:7px">
+          <div style="font-family:var(--font-heading);font-size:20px">Registro rápido</div>
+          <button class="btn btn-ghost" style="margin-left:auto" onClick="{{ act.close }}">Fechar</button>
+        </div>
+        <div style="font-size:11.5px;opacity:.6;margin-top:8px">{{ dateRel }} · preencha só o que quiser e salve.</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+          <div class="field"><label>Peso de hoje (kg)</label><input class="input" type="number" inputMode="decimal" step="0.1" style="min-height:50px;font-size:17px" placeholder="{{ ph.w }}" value="{{ d.qw }}" onChange="{{ on.qw }}"></div>
+          <div class="field"><label>Calorias ativas (Watch)</label><input class="input" type="number" inputMode="numeric" style="min-height:50px;font-size:17px" placeholder="{{ ph.active }}" value="{{ d.qa }}" onChange="{{ on.qa }}"></div>
+          <div class="field"><label>Calorias do treino</label><input class="input" type="number" inputMode="numeric" style="min-height:50px;font-size:17px" placeholder="{{ ph.wkcal }}" value="{{ d.qwk }}" onChange="{{ on.qwk }}"></div>
+          <div class="field"><label>Passos</label><input class="input" type="number" inputMode="numeric" style="min-height:50px;font-size:17px" placeholder="{{ ph.steps }}" value="{{ d.qs }}" onChange="{{ on.qs }}"></div>
+        </div>
+        <div class="field" style="margin-top:10px"><label>Treino realizado</label>
+          <select class="input" style="min-height:50px;font-size:16px" value="{{ d.qtpl }}" onChange="{{ on.qtpl }}">
+            <option value="">Nenhum / registro à parte</option>
+            <sc-for list="{{ sheetOpts }}" as="s" hint-placeholder-count="3">
+              <option value="{{ s.id }}">{{ s.name }}</option>
+            </sc-for>
+          </select>
+        </div>
+        <button class="btn btn-secondary btn-block" style="min-height:50px;margin-top:12px" onClick="{{ act.toggleRepeat }}">{{ quickRepeatLabel }}</button>
+        <div style="font-size:11px;opacity:.55;margin-top:6px">{{ quickRepeatNote }}</div>
+        <button class="btn btn-primary btn-block" style="min-height:58px;font-size:17px;margin-top:14px" onClick="{{ act.saveDay }}">Salvar o dia</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ m.food }}">
+    <div style="position:fixed;inset:0;z-index:70;background:color-mix(in srgb, var(--color-neutral-900) 55%, transparent);display:flex;align-items:flex-end;justify-content:center" onClick="{{ act.close }}">
+      <div style="width:min(560px,100%);height:94vh;display:flex;flex-direction:column;background:var(--color-bg);border-radius:6px 6px 0 0;padding:16px 16px 20px" onClick="{{ act.stop }}">
+        <div style="display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--color-text);padding-bottom:7px">
+          <div style="font-family:var(--font-heading);font-size:20px">Adicionar alimento</div>
+          <button class="btn btn-ghost" style="margin-left:auto" onClick="{{ act.close }}">Fechar</button>
+        </div>
+        <div class="seg" style="display:grid;grid-template-columns:repeat(5,1fr);width:100%;margin-top:10px">
+          <sc-for list="{{ mealSeg }}" as="s" hint-placeholder-count="5">
+            <label class="seg-opt" style="justify-content:center;min-height:42px;font-size:11.5px;padding:6px 4px"><input type="radio" name="mealsel" checked="{{ s.on }}" onChange="{{ s.onPick }}">{{ s.n }}</label>
+          </sc-for>
+        </div>
+        <div class="seg" style="display:grid;grid-template-columns:repeat(4,1fr);width:100%;margin-top:8px">
+          <sc-for list="{{ pickTabs }}" as="t" hint-placeholder-count="4">
+            <label class="seg-opt" style="justify-content:center;min-height:42px;font-size:12px"><input type="radio" name="picktab" checked="{{ t.on }}" onChange="{{ t.onPick }}">{{ t.n }}</label>
+          </sc-for>
+        </div>
+        <sc-if value="{{ pick.isSearch }}">
+          <input class="input" style="min-height:48px;font-size:16px;margin-top:8px" placeholder="Buscar alimento" value="{{ pick.q }}" onChange="{{ on.pq }}">
+        </sc-if>
+        <div style="flex:1;overflow:auto;margin-top:6px">
+          <sc-for list="{{ pickRows }}" as="r" hint-placeholder-count="6">
+            <div style="display:flex;align-items:center;gap:6px;border-bottom:1px solid color-mix(in srgb, var(--color-text) 8%, transparent);padding:6px 0">
+              <button onClick="{{ r.onAdd }}" style="flex:1;background:transparent;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:8px 2px;min-height:52px">
+                <div style="font-size:15px">{{ r.name }}</div>
+                <div style="font-size:11px;opacity:.6">{{ r.sub }}</div>
+              </button>
+              <button class="btn btn-secondary" style="min-width:42px;min-height:42px;font-size:12px" onClick="{{ r.onHalf }}">½</button>
+              <button class="btn btn-secondary" style="min-width:42px;min-height:42px;font-size:12px" onClick="{{ r.onDouble }}">×2</button>
+              <button class="btn btn-secondary" style="min-width:42px;min-height:42px;font-size:12px" onClick="{{ r.onEdit }}">✎</button>
+            </div>
+          </sc-for>
+          <sc-if value="{{ pickEmpty }}">
+            <div style="font-size:12.5px;opacity:.5;padding:14px 2px">Nada aqui ainda. Use a busca ou cadastre um produto.</div>
+          </sc-if>
+        </div>
+        <button class="btn btn-secondary btn-block" style="min-height:46px;font-size:13px" onClick="{{ act.newFood }}">Cadastrar produto pelo rótulo</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ m.qty }}">
+    <div style="position:fixed;inset:0;z-index:80;background:color-mix(in srgb, var(--color-neutral-900) 55%, transparent);display:flex;align-items:flex-end;justify-content:center" onClick="{{ act.close }}">
+      <div style="width:min(560px,100%);background:var(--color-bg);border-radius:6px 6px 0 0;padding:16px 16px 28px" onClick="{{ act.stop }}">
+        <div style="display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--color-text);padding-bottom:7px">
+          <div style="font-family:var(--font-heading);font-size:19px">{{ qty.title }}</div>
+          <button class="btn btn-ghost" style="margin-left:auto" onClick="{{ act.close }}">Fechar</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-end;margin-top:12px">
+          <div class="field" style="flex:1"><label>Quantidade</label><input class="input" type="number" inputMode="decimal" step="1" style="min-height:54px;font-size:20px;text-align:center" value="{{ d.qty }}" onChange="{{ on.qty }}"></div>
+          <div class="field" style="width:110px"><label>Unidade</label>
+            <select class="input" style="min-height:54px;font-size:16px" value="{{ d.unit }}" onChange="{{ on.unit }}">
+              <sc-for list="{{ unitOpts }}" as="u" hint-placeholder-count="7"><option value="{{ u }}">{{ u }}</option></sc-for>
+            </select>
+          </div>
+        </div>
+        <sc-if value="{{ qty.hasVariants }}">
+          <div style="margin-top:10px">
+            <div style="font-size:12px;opacity:.7;margin-bottom:5px">Estado do alimento</div>
+            <div class="seg" style="display:grid;grid-template-columns:repeat(3,1fr);width:100%">
+              <sc-for list="{{ stateSeg }}" as="s" hint-placeholder-count="2">
+                <label class="seg-opt" style="justify-content:center;min-height:42px;font-size:12.5px"><input type="radio" name="foodstate" checked="{{ s.on }}" onChange="{{ s.onPick }}">{{ s.n }}</label>
+              </sc-for>
+            </div>
+            <div style="font-size:11px;opacity:.55;margin-top:5px">Cru e cozido têm valores diferentes — trocar aqui troca os valores nutricionais.</div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ qty.stateNote }}">
+          <div style="font-size:11px;opacity:.55;margin-top:8px">{{ qty.stateNote }}</div>
+        </sc-if>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn btn-secondary" style="flex:1;min-height:46px" onClick="{{ qty.onHalf }}">½</button>
+          <button class="btn btn-secondary" style="flex:1;min-height:46px" onClick="{{ qty.onMinus }}">−</button>
+          <button class="btn btn-secondary" style="flex:1;min-height:46px" onClick="{{ qty.onPlus }}">+</button>
+          <button class="btn btn-secondary" style="flex:1;min-height:46px" onClick="{{ qty.onDouble }}">×2</button>
+        </div>
+        <div style="margin-top:14px;font-size:13.5px;opacity:.8">{{ qty.calc }}</div>
+        <button class="btn btn-primary btn-block" style="min-height:56px;font-size:17px;margin-top:10px" onClick="{{ qty.onSave }}">{{ qty.saveLabel }}</button>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <sc-if value="{{ qty.isEntry }}">
+            <button class="btn btn-secondary" style="flex:1;min-height:46px;font-size:13px" onClick="{{ qty.onDup }}">Duplicar</button>
+          </sc-if>
+          <sc-if value="{{ qty.isEntry }}">
+            <button class="btn btn-secondary" style="flex:1;min-height:46px;font-size:13px" onClick="{{ qty.onDel }}">Excluir</button>
+          </sc-if>
+          <sc-if value="{{ qty.isFood }}">
+            <button class="btn btn-secondary" style="flex:1;min-height:46px;font-size:13px" onClick="{{ qty.onFav }}">{{ qty.favLabel }}</button>
+          </sc-if>
+          <sc-if value="{{ qty.isFood }}">
+            <button class="btn btn-secondary" style="flex:1;min-height:46px;font-size:13px" onClick="{{ qty.onEditFood }}">Corrigir valores</button>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ m.repeat }}">
+    <div style="position:fixed;inset:0;z-index:70;background:color-mix(in srgb, var(--color-neutral-900) 55%, transparent);display:flex;align-items:flex-end;justify-content:center" onClick="{{ act.close }}">
+      <div style="width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--color-bg);border-radius:6px 6px 0 0;padding:16px 16px 28px" onClick="{{ act.stop }}">
+        <div style="display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--color-text);padding-bottom:7px">
+          <div style="font-family:var(--font-heading);font-size:20px">Refeições salvas</div>
+          <button class="btn btn-ghost" style="margin-left:auto" onClick="{{ act.close }}">Fechar</button>
+        </div>
+        <button class="btn btn-primary btn-block" style="min-height:54px;font-size:16px;margin-top:12px" onClick="{{ act.copyDay }}">Copiar o dia inteiro de ontem</button>
+        <sc-for list="{{ savedMeals }}" as="s" hint-placeholder-count="4">
+          <div style="display:flex;align-items:center;gap:6px;border-bottom:1px solid color-mix(in srgb, var(--color-text) 8%, transparent);padding:5px 0">
+            <button onClick="{{ s.onAdd }}" style="flex:1;background:transparent;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:10px 2px;min-height:54px">
+              <div style="font-size:15px">{{ s.name }}</div>
+              <div style="font-size:11px;opacity:.6">{{ s.sub }}</div>
+            </button>
+            <button class="btn btn-secondary" style="min-height:42px;font-size:12.5px" onClick="{{ s.onAdd }}">Adicionar</button>
+            <button class="btn btn-ghost" style="font-size:12.5px" onClick="{{ s.onDel }}">Excluir</button>
+          </div>
+        </sc-for>
+        <div style="font-size:11.5px;opacity:.6;margin-top:12px">Para criar uma refeição salva, monte a refeição na tela Alimentação e toque em "Salvar refeição".</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ m.weight }}">
+    <div style="position:fixed;inset:0;z-index:70;background:color-mix(in srgb, var(--color-neutral-900) 55%, transparent);display:flex;align-items:flex-end;justify-content:center" onClick="{{ act.close }}">
+      <div style="width:min(560px,100%);background:var(--color-bg);border-radius:6px 6px 0 0;padding:16px 16px 28px" onClick="{{ act.stop }}">
+        <div style="display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--color-text);padding-bottom:7px">
+          <div style="font-family:var(--font-heading);font-size:20px">Peso</div>
+          <button class="btn btn-ghost" style="margin-left:auto" onClick="{{ act.close }}">Fechar</button>
+        </div>
+        <div class="field" style="margin-top:12px"><label>Peso (kg) · {{ dateRel }}</label><input class="input" type="number" inputMode="decimal" step="0.1" style="min-height:60px;font-size:24px;text-align:center" placeholder="{{ ph.w }}" value="{{ d.w }}" onChange="{{ on.w }}"></div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="btn btn-secondary" style="flex:1;min-height:44px" onClick="{{ act.wMinus }}">−0,1</button>
+          <button class="btn btn-secondary" style="flex:1;min-height:44px" onClick="{{ act.wSame }}">Igual a ontem</button>
+          <button class="btn btn-secondary" style="flex:1;min-height:44px" onClick="{{ act.wPlus }}">+0,1</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+          <div class="field"><label>Gordura (%) opcional</label><input class="input" type="number" inputMode="decimal" step="0.1" style="min-height:48px" value="{{ d.bf }}" onChange="{{ on.bf }}"></div>
+          <div class="field"><label>Abdômen (cm) opcional</label><input class="input" type="number" inputMode="decimal" step="0.5" style="min-height:48px" value="{{ d.waist }}" onChange="{{ on.waist }}"></div>
+        </div>
+        <div class="field" style="margin-top:10px"><label>Observação opcional</label><input class="input" style="min-height:44px" value="{{ d.note }}" onChange="{{ on.note }}"></div>
+        <button class="btn btn-primary btn-block" style="min-height:56px;font-size:17px;margin-top:12px" onClick="{{ act.saveWeight }}">Salvar peso</button>
+        <div style="font-size:11.5px;opacity:.6;margin-top:10px">Média de 7 dias: {{ ma7Label }}. O peso de um único dia varia por água, sal, carboidratos e horário.</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ m.watch }}">
+    <div style="position:fixed;inset:0;z-index:70;background:color-mix(in srgb, var(--color-neutral-900) 55%, transparent);display:flex;align-items:flex-end;justify-content:center" onClick="{{ act.close }}">
+      <div style="width:min(560px,100%);max-height:94vh;overflow:auto;background:var(--color-bg);border-radius:6px 6px 0 0;padding:16px 16px 28px" onClick="{{ act.stop }}">
+        <div style="display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--color-text);padding-bottom:7px">
+          <div style="font-family:var(--font-heading);font-size:20px">Apple Watch</div>
+          <button class="btn btn-ghost" style="margin-left:auto" onClick="{{ act.close }}">Fechar</button>
+        </div>
+        <div style="font-size:11.5px;opacity:.6;margin-top:8px;text-wrap:pretty">Digite os valores que você vê no Watch ou no app Saúde. O navegador não acessa o Apple Health diretamente — nada aqui é simulado.</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+          <div class="field"><label>Calorias ativas do dia</label><input class="input" type="number" inputMode="numeric" style="min-height:52px;font-size:18px" placeholder="{{ ph.active }}" value="{{ d.active }}" onChange="{{ on.active }}"></div>
+          <div class="field"><label>Passos</label><input class="input" type="number" inputMode="numeric" style="min-height:52px;font-size:18px" placeholder="{{ ph.steps }}" value="{{ d.steps }}" onChange="{{ on.steps }}"></div>
+          <div class="field"><label>Calorias totais (opcional)</label><input class="input" type="number" inputMode="numeric" style="min-height:48px" value="{{ d.total }}" onChange="{{ on.total }}"></div>
+          <div class="field"><label>Minutos em pé (opcional)</label><input class="input" type="number" inputMode="numeric" style="min-height:48px" value="{{ d.stand }}" onChange="{{ on.stand }}"></div>
+        </div>
+        <button class="btn btn-primary btn-block" style="min-height:52px;font-size:16px;margin-top:10px" onClick="{{ act.saveWatch }}">Salvar dados do dia</button>
+
+        <div style="border-top:1px solid var(--color-divider);margin-top:20px;padding-top:12px">
+          <div style="font-family:var(--font-heading);font-size:17px">Registrar uma atividade</div>
+          <div class="field" style="margin-top:8px"><label>Tipo</label>
+            <select class="input" style="min-height:50px;font-size:16px" value="{{ d.atype }}" onChange="{{ on.atype }}">
+              <sc-for list="{{ actTypes }}" as="a" hint-placeholder-count="7"><option value="{{ a }}">{{ a }}</option></sc-for>
+            </select>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px">
+            <div class="field"><label>Duração (min)</label><input class="input" type="number" inputMode="numeric" style="min-height:50px;font-size:17px" value="{{ d.amin }}" onChange="{{ on.amin }}"></div>
+            <div class="field"><label>Calorias do Watch</label><input class="input" type="number" inputMode="numeric" style="min-height:50px;font-size:17px" value="{{ d.akcal }}" onChange="{{ on.akcal }}"></div>
+          </div>
+          <div style="margin-top:10px">
+            <div style="font-size:12px;opacity:.7;margin-bottom:5px">Intensidade</div>
+            <div class="seg" style="display:grid;grid-template-columns:repeat(3,1fr);width:100%">
+              <sc-for list="{{ intSeg }}" as="s" hint-placeholder-count="3">
+                <label class="seg-opt" style="justify-content:center;min-height:44px;font-size:12.5px"><input type="radio" name="intens" checked="{{ s.on }}" onChange="{{ s.onPick }}">{{ s.n }}</label>
+              </sc-for>
+            </div>
+          </div>
+          <div class="field" style="margin-top:10px"><label>Observação opcional</label><input class="input" style="min-height:44px" value="{{ d.anote }}" onChange="{{ on.anote }}"></div>
+          <button class="btn btn-secondary btn-block" style="min-height:50px" onClick="{{ act.saveAct }}">Adicionar atividade</button>
+          <sc-for list="{{ actList }}" as="a" hint-placeholder-count="0">
+            <div style="display:flex;align-items:center;gap:8px;border-bottom:1px solid color-mix(in srgb, var(--color-text) 8%, transparent);padding:9px 2px">
+              <div style="flex:1;font-size:13.5px">{{ a.name }}</div>
+              <div style="font-size:12px;opacity:.6">{{ a.sub }}</div>
+              <button class="btn btn-ghost" style="font-size:14px" onClick="{{ a.onDel }}">×</button>
+            </div>
+          </sc-for>
+          <div style="font-size:11.5px;color:var(--color-accent-700);margin-top:10px;text-wrap:pretty">As calorias de uma atividade já fazem parte das calorias ativas do dia — o app registra as duas, mas soma apenas as ativas no gasto.</div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ m.exsel }}">
+    <div style="position:fixed;inset:0;z-index:80;background:color-mix(in srgb, var(--color-neutral-900) 55%, transparent);display:flex;align-items:flex-end;justify-content:center" onClick="{{ act.close }}">
+      <div style="width:min(560px,100%);height:92vh;display:flex;flex-direction:column;background:var(--color-bg);border-radius:6px 6px 0 0;padding:16px 16px 20px" onClick="{{ act.stop }}">
+        <div style="display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--color-text);padding-bottom:7px">
+          <div style="font-family:var(--font-heading);font-size:20px">{{ exsel.title }}</div>
+          <button class="btn btn-ghost" style="margin-left:auto" onClick="{{ act.close }}">Fechar</button>
+        </div>
+        <input class="input" style="min-height:48px;font-size:16px;margin-top:10px" placeholder="Buscar exercício" value="{{ d.exq }}" onChange="{{ on.exq }}">
+        <div style="flex:1;overflow:auto;margin-top:8px">
+          <sc-for list="{{ exRows }}" as="e" hint-placeholder-count="8">
+            <button onClick="{{ e.onPick }}" style="width:100%;display:flex;align-items:center;gap:10px;background:transparent;border:0;border-bottom:1px solid color-mix(in srgb, var(--color-text) 8%, transparent);color:inherit;font:inherit;text-align:left;cursor:pointer;padding:12px 2px;min-height:54px">
+              <div style="flex:1">
+                <div style="font-size:15px">{{ e.name }}</div>
+                <div style="font-size:11px;opacity:.55">{{ e.sub }}</div>
+              </div>
+              <div style="font-size:16px;opacity:.35">+</div>
+            </button>
+          </sc-for>
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-end;border-top:1px solid var(--color-divider);padding-top:10px">
+          <div class="field" style="flex:1"><label>Novo exercício</label><input class="input" style="min-height:46px" placeholder="Nome" value="{{ d.exname }}" onChange="{{ on.exname }}"></div>
+          <div class="field" style="width:130px"><label>Grupo</label>
+            <select class="input" style="min-height:46px" value="{{ d.exgroup }}" onChange="{{ on.exgroup }}">
+              <sc-for list="{{ groups }}" as="g" hint-placeholder-count="13"><option value="{{ g }}">{{ g }}</option></sc-for>
+            </select>
+          </div>
+          <button class="btn btn-primary" style="min-height:46px" onClick="{{ act.newEx }}">Criar</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ m.finish }}">
+    <div style="position:fixed;inset:0;z-index:80;background:color-mix(in srgb, var(--color-neutral-900) 55%, transparent);display:flex;align-items:flex-end;justify-content:center" onClick="{{ act.close }}">
+      <div style="width:min(560px,100%);max-height:94vh;overflow:auto;background:var(--color-bg);border-radius:6px 6px 0 0;padding:16px 16px 28px" onClick="{{ act.stop }}">
+        <div style="display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--color-text);padding-bottom:7px">
+          <div style="font-family:var(--font-heading);font-size:20px">Finalizar treino</div>
+          <button class="btn btn-ghost" style="margin-left:auto" onClick="{{ act.close }}">Fechar</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+          <div class="field"><label>Duração (min)</label><input class="input" type="number" inputMode="numeric" style="min-height:52px;font-size:18px" placeholder="60" value="{{ d.fmin }}" onChange="{{ on.fmin }}"></div>
+          <div class="field"><label>Calorias do Watch</label><input class="input" type="number" inputMode="numeric" style="min-height:52px;font-size:18px" placeholder="{{ ph.wkcal }}" value="{{ d.fkcal }}" onChange="{{ on.fkcal }}"></div>
+        </div>
+        <div style="margin-top:10px">
+          <div style="font-size:12px;opacity:.7;margin-bottom:5px">Esforço percebido (opcional)</div>
+          <div class="seg" style="display:grid;grid-template-columns:repeat(10,1fr);width:100%">
+            <sc-for list="{{ rpeSeg }}" as="s" hint-placeholder-count="10">
+              <label class="seg-opt" style="justify-content:center;min-height:44px;font-size:12px;padding:6px 2px"><input type="radio" name="rpe" checked="{{ s.on }}" onChange="{{ s.onPick }}">{{ s.n }}</label>
+            </sc-for>
+          </div>
+        </div>
+        <div class="field" style="margin-top:10px"><label>Observação opcional</label><input class="input" style="min-height:44px" value="{{ d.fnote }}" onChange="{{ on.fnote }}"></div>
+        <div style="margin-top:12px;font-size:13.5px;opacity:.8;text-wrap:pretty">{{ finishSummary }}</div>
+        <button class="btn btn-primary btn-block" style="min-height:56px;font-size:17px;margin-top:10px" onClick="{{ act.saveFinish }}">Salvar treino</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ m.sheet }}">
+    <div style="position:fixed;inset:0;z-index:75;background:color-mix(in srgb, var(--color-neutral-900) 55%, transparent);display:flex;align-items:flex-end;justify-content:center" onClick="{{ act.close }}">
+      <div style="width:min(560px,100%);max-height:94vh;overflow:auto;background:var(--color-bg);border-radius:6px 6px 0 0;padding:16px 16px 28px" onClick="{{ act.stop }}">
+        <div style="display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--color-text);padding-bottom:7px">
+          <div style="font-family:var(--font-heading);font-size:20px">Ficha</div>
+          <button class="btn btn-ghost" style="margin-left:auto" onClick="{{ act.close }}">Fechar</button>
+        </div>
+        <div class="field" style="margin-top:12px"><label>Nome</label><input class="input" style="min-height:48px;font-size:16px" value="{{ d.sname }}" onChange="{{ on.sname }}"></div>
+        <sc-for list="{{ sheetEx }}" as="e" hint-placeholder-count="4">
+          <div style="display:flex;align-items:center;gap:6px;border-bottom:1px solid color-mix(in srgb, var(--color-text) 8%, transparent);padding:9px 2px">
+            <div style="flex:1"><div style="font-size:14.5px">{{ e.name }}</div><div style="font-size:11px;opacity:.55">{{ e.group }}</div></div>
+            <button class="btn btn-secondary" style="min-width:40px;min-height:40px" onClick="{{ e.onUp }}">↑</button>
+            <button class="btn btn-secondary" style="min-width:40px;min-height:40px" onClick="{{ e.onDown }}">↓</button>
+            <button class="btn btn-ghost" style="font-size:15px" onClick="{{ e.onDel }}">×</button>
+          </div>
+        </sc-for>
+        <button class="btn btn-secondary btn-block" style="min-height:48px;margin-top:10px" onClick="{{ act.sheetAddEx }}">+ Exercício na ficha</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+          <button class="btn btn-secondary" style="min-height:46px;font-size:13px" onClick="{{ act.copySheet }}">Copiar ficha</button>
+          <button class="btn btn-secondary" style="min-height:46px;font-size:13px" onClick="{{ act.delSheet }}">Excluir ficha</button>
+        </div>
+        <button class="btn btn-primary btn-block" style="min-height:54px;font-size:16px;margin-top:8px" onClick="{{ act.startSheet }}">Iniciar este treino</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ m.newfood }}">
+    <div style="position:fixed;inset:0;z-index:85;background:color-mix(in srgb, var(--color-neutral-900) 55%, transparent);display:flex;align-items:flex-end;justify-content:center" onClick="{{ act.close }}">
+      <div style="width:min(560px,100%);max-height:94vh;overflow:auto;background:var(--color-bg);border-radius:6px 6px 0 0;padding:16px 16px 28px" onClick="{{ act.stop }}">
+        <div style="display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--color-text);padding-bottom:7px">
+          <div style="font-family:var(--font-heading);font-size:20px">{{ nf.title }}</div>
+          <button class="btn btn-ghost" style="margin-left:auto" onClick="{{ act.close }}">Fechar</button>
+        </div>
+        <div style="font-size:11.5px;opacity:.6;margin-top:8px;text-wrap:pretty">Copie os números do rótulo. Não inventamos valores de marcas.</div>
+        <div class="field" style="margin-top:10px"><label>Nome</label><input class="input" style="min-height:48px;font-size:16px" value="{{ d.nname }}" onChange="{{ on.nname }}"></div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <div class="field" style="flex:1"><label>Porção do rótulo</label><input class="input" type="number" inputMode="decimal" style="min-height:48px;font-size:16px" value="{{ d.nper }}" onChange="{{ on.nper }}"></div>
+          <div class="field" style="width:120px"><label>Unidade</label>
+            <select class="input" style="min-height:48px" value="{{ d.nunit }}" onChange="{{ on.nunit }}">
+              <sc-for list="{{ unitOpts }}" as="u" hint-placeholder-count="7"><option value="{{ u }}">{{ u }}</option></sc-for>
+            </select>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+          <div class="field"><label>Calorias</label><input class="input" type="number" inputMode="decimal" style="min-height:48px;font-size:16px" value="{{ d.nkcal }}" onChange="{{ on.nkcal }}"></div>
+          <div class="field"><label>Proteína (g)</label><input class="input" type="number" inputMode="decimal" style="min-height:48px;font-size:16px" value="{{ d.np }}" onChange="{{ on.np }}"></div>
+          <div class="field"><label>Carboidratos (g)</label><input class="input" type="number" inputMode="decimal" style="min-height:48px;font-size:16px" value="{{ d.nc }}" onChange="{{ on.nc }}"></div>
+          <div class="field"><label>Gorduras (g)</label><input class="input" type="number" inputMode="decimal" style="min-height:48px;font-size:16px" value="{{ d.nf }}" onChange="{{ on.nf }}"></div>
+        </div>
+        <div style="margin-top:10px">
+          <div style="font-size:12px;opacity:.7;margin-bottom:5px">Estado (quando fizer diferença)</div>
+          <div class="seg" style="display:grid;grid-template-columns:repeat(4,1fr);width:100%">
+            <sc-for list="{{ nfStateSeg }}" as="s" hint-placeholder-count="4">
+              <label class="seg-opt" style="justify-content:center;min-height:42px;font-size:12px"><input type="radio" name="nfstate" checked="{{ s.on }}" onChange="{{ s.onPick }}">{{ s.n }}</label>
+            </sc-for>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" style="min-height:54px;font-size:16px;margin-top:12px" onClick="{{ act.saveFood }}">{{ nf.saveLabel }}</button>
+        <div style="font-size:11.5px;opacity:.6;margin-top:10px">Corrigir um alimento não altera registros antigos: cada registro guarda os valores usados naquele dia.</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ m.savemeal }}">
+    <div style="position:fixed;inset:0;z-index:85;background:color-mix(in srgb, var(--color-neutral-900) 55%, transparent);display:flex;align-items:flex-end;justify-content:center" onClick="{{ act.close }}">
+      <div style="width:min(560px,100%);background:var(--color-bg);border-radius:6px 6px 0 0;padding:16px 16px 28px" onClick="{{ act.stop }}">
+        <div style="display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--color-text);padding-bottom:7px">
+          <div style="font-family:var(--font-heading);font-size:20px">Salvar refeição</div>
+          <button class="btn btn-ghost" style="margin-left:auto" onClick="{{ act.close }}">Fechar</button>
+        </div>
+        <div style="font-size:12.5px;opacity:.7;margin-top:10px">{{ saveMealSub }}</div>
+        <div class="field" style="margin-top:10px"><label>Nome da refeição</label><input class="input" style="min-height:50px;font-size:16px" value="{{ d.mname }}" onChange="{{ on.mname }}"></div>
+        <button class="btn btn-primary btn-block" style="min-height:54px;font-size:16px;margin-top:10px" onClick="{{ act.saveMeal }}">Salvar combinação</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ m.settings }}">
+    <div style="position:fixed;inset:0;z-index:90;background:color-mix(in srgb, var(--color-neutral-900) 55%, transparent);display:flex;align-items:flex-end;justify-content:center" onClick="{{ act.close }}">
+      <div style="width:min(560px,100%);height:96vh;overflow:auto;background:var(--color-bg);border-radius:6px 6px 0 0;padding:16px 16px 32px" onClick="{{ act.stop }}">
+        <div style="display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--color-text);padding-bottom:7px;position:sticky;top:-16px;background:var(--color-bg)">
+          <div style="font-family:var(--font-heading);font-size:20px">Ajustes</div>
+          <button class="btn btn-ghost" style="margin-left:auto" onClick="{{ act.close }}">Fechar</button>
+        </div>
+
+        <div style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;opacity:.55;margin-top:16px">Perfil</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px">
+          <div class="field"><label>Idade</label><input class="input" type="number" inputMode="numeric" style="min-height:46px" value="{{ prof.age }}" onChange="{{ onP.age }}"></div>
+          <div class="field"><label>Altura (cm)</label><input class="input" type="number" inputMode="numeric" style="min-height:46px" value="{{ prof.h }}" onChange="{{ onP.h }}"></div>
+          <div class="field"><label>Peso base (kg)</label><input class="input" type="number" inputMode="decimal" step="0.1" style="min-height:46px" value="{{ prof.w }}" onChange="{{ onP.w }}"></div>
+          <div class="field"><label>Objetivo</label><input class="input" style="min-height:46px" value="{{ prof.goal }}" onChange="{{ onP.goal }}"></div>
+        </div>
+        <div style="margin-top:10px">
+          <div style="font-size:12px;opacity:.7;margin-bottom:5px">Nível habitual de atividade (usado só sem dados do Watch)</div>
+          <div class="seg" style="display:grid;grid-template-columns:repeat(4,1fr);width:100%">
+            <sc-for list="{{ actSeg }}" as="s" hint-placeholder-count="4">
+              <label class="seg-opt" style="justify-content:center;min-height:44px;font-size:12px;padding:6px 2px"><input type="radio" name="actlvl" checked="{{ s.on }}" onChange="{{ s.onPick }}">{{ s.n }}</label>
+            </sc-for>
+          </div>
+        </div>
+        <div style="font-size:11.5px;opacity:.6;margin-top:8px;text-wrap:pretty">{{ bmrLine }}</div>
+
+        <div style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;opacity:.55;margin-top:20px">Metas</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px">
+          <div class="field"><label>Calorias (kcal)</label><input class="input" type="number" inputMode="numeric" style="min-height:46px" value="{{ prof.kcalGoal }}" onChange="{{ onP.kcalGoal }}"></div>
+          <div class="field"><label>Proteína (g)</label><input class="input" type="number" inputMode="numeric" style="min-height:46px" value="{{ prof.protGoal }}" onChange="{{ onP.protGoal }}"></div>
+          <div class="field"><label>Carboidratos (g)</label><input class="input" type="number" inputMode="numeric" style="min-height:46px" value="{{ prof.carbGoal }}" onChange="{{ onP.carbGoal }}"></div>
+          <div class="field"><label>Gorduras (g)</label><input class="input" type="number" inputMode="numeric" style="min-height:46px" value="{{ prof.fatGoal }}" onChange="{{ onP.fatGoal }}"></div>
+        </div>
+        <div style="font-size:11.5px;opacity:.6;margin-top:6px">Metas iniciais estimadas a partir do seu perfil. Não são recomendação médica.</div>
+
+        <div style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;opacity:.55;margin-top:20px">Meta e exercício</div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
+          <sc-for list="{{ adjOpts }}" as="a" hint-placeholder-count="3">
+            <label class="radio" style="align-items:flex-start;gap:10px">
+              <input type="radio" name="adj" checked="{{ a.on }}" onChange="{{ a.onPick }}">
+              <span class="dot" style="margin-top:3px"></span>
+              <span><span style="font-size:14px">{{ a.n }}</span><span style="display:block;font-size:11.5px;opacity:.6">{{ a.sub }}</span></span>
+            </label>
+          </sc-for>
+        </div>
+
+        <div style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;opacity:.55;margin-top:20px">Aparência</div>
+        <div class="seg" style="display:grid;grid-template-columns:repeat(2,1fr);width:100%;margin-top:8px">
+          <label class="seg-opt" style="justify-content:center;min-height:44px"><input type="radio" name="thm" checked="{{ thm.light }}" onChange="{{ thm.onLight }}">Modo claro</label>
+          <label class="seg-opt" style="justify-content:center;min-height:44px"><input type="radio" name="thm" checked="{{ thm.dark }}" onChange="{{ thm.onDark }}">Modo escuro</label>
+        </div>
+
+        <div style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;opacity:.55;margin-top:20px">Dados e privacidade</div>
+        <div style="font-size:12px;opacity:.75;margin-top:8px;text-wrap:pretty">Tudo fica salvo apenas neste navegador, neste dispositivo (localStorage) — nada é enviado para servidores. Faça backup em JSON de vez em quando; limpar os dados do navegador apaga os registros.</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+          <button class="btn btn-secondary" style="min-height:46px;font-size:13px" onClick="{{ act.expJson }}">Exportar JSON</button>
+          <button class="btn btn-secondary" style="min-height:46px;font-size:13px" onClick="{{ act.expCsvDays }}">CSV do diário</button>
+          <button class="btn btn-secondary" style="min-height:46px;font-size:13px" onClick="{{ act.expCsvFood }}">CSV dos alimentos</button>
+          <label class="btn btn-secondary" style="min-height:46px;font-size:13px;cursor:pointer">Importar backup<input type="file" accept="application/json,.json" style="display:none" onChange="{{ on.import }}"></label>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+          <button class="btn btn-secondary" style="min-height:46px;font-size:13px" onClick="{{ act.wipeDemo }}">Apagar demonstração</button>
+          <button class="btn btn-secondary" style="min-height:46px;font-size:13px" onClick="{{ act.wipeAsk }}">{{ wipeLabel }}</button>
+        </div>
+        <sc-if value="{{ wipeArmed }}">
+          <button class="btn btn-primary btn-block" style="min-height:50px;background:var(--color-accent-2)" onClick="{{ act.wipeAll }}">Confirmar: apagar tudo</button>
+        </sc-if>
+
+        <div style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;opacity:.55;margin-top:20px">Apple Health</div>
+        <div style="font-size:12px;opacity:.75;margin-top:8px;text-wrap:pretty">Um app React no navegador não acessa o HealthKit. Por isso o registro é manual e rápido (Registro rápido, 4 campos). O código já separa os dados de atividade em um módulo próprio para receber, no futuro, um app nativo iPhone, Atalhos da Apple, importação de arquivo ou uma API intermediária. Nenhuma integração é simulada aqui.</div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:430,&quot;height&quot;:880},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;claro&quot;,&quot;escuro&quot;],&quot;default&quot;:&quot;claro&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Aparência&quot;},&quot;startTab&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;hoje&quot;,&quot;alimentacao&quot;,&quot;treino&quot;,&quot;progresso&quot;],&quot;default&quot;:&quot;hoje&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Comportamento&quot;},&quot;showChecklist&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Comportamento&quot;},&quot;bigTargets&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Comportamento&quot;}}">
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.KEY = 'diario-fit-v1';
+    this.MEALS = [{id:'cafe',n:'Café da manhã',s:'Café'},{id:'almoco',n:'Almoço',s:'Almoço'},{id:'lanche',n:'Lanche',s:'Lanche'},{id:'jantar',n:'Jantar',s:'Jantar'},{id:'outros',n:'Outros',s:'Outros'}];
+    this.UNITS = ['g','ml','un','porção','sachê','scoop','cápsula'];
+    this.GROUPS = ['Peito','Costas','Ombros','Bíceps','Tríceps','Quadríceps','Posterior','Glúteos','Panturrilhas','Abdômen','Corpo inteiro','Cardio','Mobilidade'];
+    this.ACTS = [{id:'leve',n:'Leve',f:1.375},{id:'moderado',n:'Moder.',f:1.55},{id:'alto',n:'Alto',f:1.725},{id:'intenso',n:'Muito',f:1.9}];
+    this.ATYPES = ['Musculação','Aula de tênis','Treino de tênis','Jogo de tênis','Caminhada','Corrida','Outra atividade'];
+    this.WD = ['dom','seg','ter','qua','qui','sex','sáb'];
+    this.MO = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+    this.ADJ = [
+      {id:'fixa',n:'Meta alimentar fixa',sub:'Padrão. O exercício não aumenta a meta de comida.'},
+      {id:'parcial',n:'Ajustada parcialmente',sub:'Soma metade das calorias ativas à meta.'},
+      {id:'total',n:'Ajustada totalmente',sub:'Soma todas as calorias ativas à meta.'}
+    ];
+    const tabMap = {hoje:'hoje',alimentacao:'alim',treino:'treino',progresso:'prog'};
+    this.state = {
+      data: this.load(),
+      tab: tabMap[p.startTab] || 'hoje',
+      date: this.today(),
+      modal: null, draft: {}, pickTab: 'rec', pickQ: '', mealSel: null,
+      toast: null, range: 7, from: '', to: '', chartEx: null,
+      editId: null, sheetId: null, foodId: null, wipe: false, exTarget: 'session'
+    };
+  }
+
+  /* ---------- storage ---------- */
+  clone(o) { return JSON.parse(JSON.stringify(o)); }
+  uid() { return Math.random().toString(36).slice(2, 9); }
+  load() {
+    try {
+      const raw = localStorage.getItem(this.KEY);
+      if (raw) { const d = JSON.parse(raw); if (d && d.profile && d.days && d.foods) return d; }
+    } catch (e) {}
+    const s = this.seed();
+    try { localStorage.setItem(this.KEY, JSON.stringify(s)); } catch (e) {}
+    return s;
+  }
+  save(d) { try { localStorage.setItem(this.KEY, JSON.stringify(d)); } catch (e) {} }
+  mut(fn, msg, undoable) {
+    const prev = this.state.data;
+    let next;
+    try { next = fn(this.clone(prev)) || prev; } catch (e) { this.msg('Não foi possível salvar essa alteração'); return; }
+    this.save(next);
+    this.setState({ data: next, toast: msg ? { m: msg, prev: undoable ? prev : null } : this.state.toast });
+    if (msg) this.arm();
+  }
+  msg(m) { this.setState({ toast: { m, prev: null } }); this.arm(); }
+  arm() { clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: null }), 4500); }
+  undo() {
+    const t = this.state.toast;
+    if (t && t.prev) { this.save(t.prev); this.setState({ data: t.prev, toast: { m: 'Registro restaurado', prev: null } }); this.arm(); }
+  }
+
+  /* ---------- dates ---------- */
+  key(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  today() { return this.key(new Date()); }
+  parseK(k) { const a = String(k).split('-').map(Number); return new Date(a[0], a[1] - 1, a[2]); }
+  shiftK(k, n) { const d = this.parseK(k); d.setDate(d.getDate() + n); return this.key(d); }
+  labelK(k) { const d = this.parseK(k); return this.WD[d.getDay()] + ', ' + d.getDate() + ' ' + this.MO[d.getMonth()]; }
+  relK(k) {
+    const t = this.today();
+    if (k === t) return 'Hoje';
+    if (k === this.shiftK(t, -1)) return 'Ontem';
+    const dd = Math.round((this.parseK(t) - this.parseK(k)) / 86400000);
+    return dd > 0 ? 'há ' + dd + ' dias' : 'em ' + (-dd) + ' dias';
+  }
+
+  /* ---------- numbers ---------- */
+  num(v) { const n = parseFloat(String(v === null || v === undefined ? '' : v).replace(',', '.')); return isFinite(n) ? n : 0; }
+  nn(v) { if (v === '' || v === null || v === undefined) return null; const n = this.num(v); return isFinite(n) ? n : null; }
+  r0(v) { return Math.round(v || 0); }
+  r1(v) { return Math.round((v || 0) * 10) / 10; }
+  f0(v) { return this.r0(v).toLocaleString('pt-BR'); }
+  f1(v) { return this.r1(v).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
+  norm(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+
+  /* ---------- model ---------- */
+  blank() { return { w: null, bf: null, waist: null, note: '', active: null, wkcal: null, steps: null, total: null, stand: null, entries: [], acts: [], workout: null }; }
+  day(k) { const d = this.state.data.days[k]; return d ? d : this.blank(); }
+  ensure(data, k) { if (!data.days[k]) data.days[k] = this.blank(); return data.days[k]; }
+  food(id) { return this.state.data.foods.find(f => f.id === id); }
+  macros(b, qty) { const k = (this.num(qty)) / (b.per || 1); return { kcal: b.kcal * k, p: b.p * k, c: b.c * k, f: b.f * k }; }
+  entM(e) { return this.macros(e.base, e.qty); }
+  totals(day) {
+    const t = { kcal: 0, p: 0, c: 0, f: 0 };
+    (day.entries || []).forEach(e => { const m = this.entM(e); t.kcal += m.kcal; t.p += m.p; t.c += m.c; t.f += m.f; });
+    return t;
+  }
+  mealT(day, mid) {
+    const t = { kcal: 0, p: 0, n: 0 };
+    (day.entries || []).forEach(e => { if (e.meal === mid) { const m = this.entM(e); t.kcal += m.kcal; t.p += m.p; t.n++; } });
+    return t;
+  }
+  weightAt(k) {
+    const days = this.state.data.days;
+    let best = null;
+    Object.keys(days).forEach(kk => { if (kk <= k && days[kk].w && (!best || kk > best)) best = kk; });
+    return best ? days[best].w : this.state.data.profile.w;
+  }
+  bmr(k) { const p = this.state.data.profile; const w = this.weightAt(k); return 10 * w + 6.25 * p.h - 5 * p.age + (p.sex === 'f' ? -161 : 5); }
+  factor() { const a = this.ACTS.find(x => x.id === this.state.data.profile.act); return a ? a.f : 1.55; }
+  spend(k) {
+    const d = this.day(k); const b = this.bmr(k);
+    if (d.active !== null && d.active !== undefined) return { total: b + d.active, mode: 'watch', b: b };
+    return { total: b * this.factor(), mode: 'level', b: b };
+  }
+  goalKcal(k) {
+    const p = this.state.data.profile; const d = this.day(k); let g = p.kcalGoal;
+    if (d.active) { if (p.adjust === 'parcial') g += Math.round(d.active * 0.5); if (p.adjust === 'total') g += Math.round(d.active); }
+    return g;
+  }
+  vol(w) {
+    let v = 0, sets = 0, reps = 0;
+    ((w && w.ex) || []).forEach(e => (e.sets || []).forEach(s => {
+      const kg = this.num(s.w), r = this.num(s.r);
+      if (r > 0) { sets++; reps += r; v += kg * r; }
+    }));
+    return { v: v, sets: sets, reps: reps };
+  }
+  ma7(k) {
+    const days = this.state.data.days; let s = 0, n = 0;
+    for (let i = 0; i < 7; i++) { const d = days[this.shiftK(k, -i)]; if (d && d.w) { s += d.w; n++; } }
+    return n ? s / n : null;
+  }
+  rangeKeys() {
+    const st = this.state;
+    if (st.range === 'custom' && st.from && st.to) {
+      const out = []; let k = st.from;
+      let guard = 0;
+      while (k <= st.to && guard < 400) { out.push(k); k = this.shiftK(k, 1); guard++; }
+      return out.length ? out : [this.today()];
+    }
+    const n = st.range === 'custom' ? 30 : st.range;
+    const out = []; for (let i = n - 1; i >= 0; i--) out.push(this.shiftK(this.today(), -i));
+    return out;
+  }
+
+  /* ---------- seed ---------- */
+  seed() {
+    const F = (id, name, unit, per, kcal, p, c, f, st, lastQty, fav) => ({ id, name, unit, per, kcal, p, c, f, st: st || null, lastQty, fav: !!fav, est: true, used: 0 });
+    const foods = [
+      F('frango_cru', 'Peito de frango', 'g', 100, 120, 23, 0, 2.6, 'cru', 200, true),
+      F('frango_gre', 'Peito de frango grelhado', 'g', 100, 165, 31, 0, 3.6, 'pronto', 150, true),
+      F('arroz_cru', 'Arroz branco', 'g', 100, 358, 7, 79, 0.6, 'cru', 100, true),
+      F('arroz_coz', 'Arroz branco cozido', 'g', 100, 128, 2.5, 28, 0.2, 'cozido', 250),
+      F('ovo', 'Ovo inteiro', 'un', 1, 72, 6.3, 0.4, 5, null, 3, true),
+      F('clara', 'Clara de ovo', 'g', 100, 52, 11, 0.7, 0.2, null, 200),
+      F('whey', 'Whey protein isolado', 'scoop', 1, 110, 25, 2, 0.5, null, 1, true),
+      F('shake', 'Shake proteico pronto', 'ml', 250, 160, 25, 8, 3, 'pronto', 250),
+      F('azeite', 'Azeite', 'g', 10, 88, 0, 0, 10, null, 10, true),
+      F('salmao', 'Salmão', 'g', 100, 208, 20, 0, 13, 'cru', 180),
+      F('sashimi', 'Sashimi de salmão', 'g', 100, 208, 20, 0, 13, 'pronto', 150),
+      F('aspargos', 'Aspargos', 'g', 100, 20, 2.2, 3.9, 0.1, 'cozido', 150),
+      F('shimeji', 'Shimeji', 'g', 100, 35, 2.5, 6, 0.5, 'cozido', 100),
+      F('repolho', 'Repolho', 'g', 100, 25, 1.3, 5.8, 0.1, 'cru', 100),
+      F('acelga', 'Acelga', 'g', 100, 19, 1.8, 3.7, 0.2, 'cru', 120, true),
+      F('kiwi', 'Kiwi', 'un', 1, 46, 0.8, 11, 0.4, null, 1),
+      F('blueberry', 'Blueberry', 'g', 100, 57, 0.7, 14, 0.3, null, 100),
+      F('melancia', 'Melancia', 'g', 100, 30, 0.6, 7.6, 0.2, null, 200),
+      F('abacaxi', 'Abacaxi', 'g', 100, 50, 0.5, 13, 0.1, null, 150),
+      F('uva', 'Uva', 'g', 100, 69, 0.7, 18, 0.2, null, 100),
+      F('coco', 'Água de coco', 'ml', 100, 19, 0.7, 3.7, 0.2, null, 300),
+      F('cafe_sache', 'Café instantâneo', 'sachê', 1, 4, 0.2, 0.8, 0, null, 1, true),
+      F('cereais', 'Cereais', 'g', 100, 380, 8, 84, 2, null, 40),
+      F('chocolate', 'Chocolate', 'g', 100, 546, 5, 61, 31, null, 25)
+    ];
+    const vk = { frango_cru: 'frango', frango_gre: 'frango', arroz_cru: 'arroz', arroz_coz: 'arroz', salmao: 'salmao', sashimi: 'salmao' };
+    foods.forEach(f => { if (vk[f.id]) f.vkey = vk[f.id]; });
+    const E = (id, name, group, w, r, sets, fav) => ({ id, name, group, unit: 'kg', fav: !!fav, last: { w, r, sets }, used: 0 });
+    const exercises = [
+      E('sup_reto', 'Supino reto', 'Peito', 80, 10, 3, true),
+      E('sup_incl', 'Supino inclinado com halteres', 'Peito', 30, 10, 3),
+      E('crucifixo', 'Crucifixo na máquina', 'Peito', 45, 12, 3),
+      E('puxada', 'Puxada frente', 'Costas', 70, 10, 3, true),
+      E('remada_c', 'Remada curvada', 'Costas', 70, 10, 3),
+      E('remada_b', 'Remada baixa', 'Costas', 65, 12, 3),
+      E('barra', 'Barra fixa', 'Costas', 0, 8, 3),
+      E('desenv', 'Desenvolvimento com halteres', 'Ombros', 26, 10, 3),
+      E('elev_lat', 'Elevação lateral', 'Ombros', 12, 12, 3, true),
+      E('rosca', 'Rosca direta', 'Bíceps', 30, 10, 3),
+      E('rosca_alt', 'Rosca alternada', 'Bíceps', 16, 10, 3),
+      E('martelo', 'Rosca martelo', 'Bíceps', 16, 10, 3),
+      E('corda', 'Tríceps corda', 'Tríceps', 30, 12, 3, true),
+      E('testa', 'Tríceps testa', 'Tríceps', 30, 10, 3),
+      E('agacho', 'Agachamento livre', 'Quadríceps', 100, 8, 4, true),
+      E('leg', 'Leg press', 'Quadríceps', 180, 10, 3),
+      E('extensora', 'Cadeira extensora', 'Quadríceps', 60, 12, 3),
+      E('stiff', 'Stiff', 'Posterior', 70, 10, 3),
+      E('flexora', 'Mesa flexora', 'Posterior', 50, 12, 3),
+      E('pelvica', 'Elevação pélvica', 'Glúteos', 90, 12, 3),
+      E('abdutora', 'Cadeira abdutora', 'Glúteos', 50, 15, 3),
+      E('pant_pe', 'Panturrilha em pé', 'Panturrilhas', 80, 15, 4),
+      E('pant_sent', 'Panturrilha sentado', 'Panturrilhas', 50, 15, 3),
+      E('prancha', 'Prancha', 'Abdômen', 0, 60, 3),
+      E('abd_supra', 'Abdominal supra', 'Abdômen', 0, 20, 3),
+      E('elev_pernas', 'Elevação de pernas', 'Abdômen', 0, 15, 3),
+      E('terra', 'Levantamento terra', 'Corpo inteiro', 120, 5, 3),
+      E('bike', 'Bike', 'Cardio', 0, 20, 1),
+      E('esteira', 'Esteira', 'Cardio', 0, 25, 1),
+      E('mob_ombro', 'Mobilidade de ombro', 'Mobilidade', 0, 10, 2)
+    ];
+    const templates = [
+      { id: 't_peito', name: 'Peito e tríceps', ids: ['sup_reto', 'sup_incl', 'crucifixo', 'corda', 'testa'] },
+      { id: 't_costas', name: 'Costas e bíceps', ids: ['puxada', 'remada_c', 'remada_b', 'rosca', 'martelo'] },
+      { id: 't_pernas', name: 'Pernas', ids: ['agacho', 'leg', 'stiff', 'flexora', 'pant_pe'] },
+      { id: 't_ombros', name: 'Ombros e abdômen', ids: ['desenv', 'elev_lat', 'elev_pernas', 'prancha'] },
+      { id: 't_full', name: 'Treino completo', ids: ['agacho', 'sup_reto', 'puxada', 'desenv', 'corda', 'rosca'] }
+    ];
+    const savedMeals = [
+      { id: 'm_cafe', name: 'Café da manhã habitual', meal: 'cafe', items: [{ fid: 'ovo', qty: 3 }, { fid: 'cafe_sache', qty: 1 }, { fid: 'blueberry', qty: 80 }] },
+      { id: 'm_shake', name: 'Shake da manhã', meal: 'cafe', items: [{ fid: 'whey', qty: 1 }, { fid: 'coco', qty: 200 }] },
+      { id: 'm_almoco', name: 'Almoço habitual', meal: 'almoco', items: [{ fid: 'frango_cru', qty: 200 }, { fid: 'arroz_cru', qty: 100 }, { fid: 'acelga', qty: 120 }, { fid: 'azeite', qty: 10 }] },
+      { id: 'm_lanche', name: 'Shake da tarde', meal: 'lanche', items: [{ fid: 'whey', qty: 1 }, { fid: 'kiwi', qty: 1 }] },
+      { id: 'm_jantar', name: 'Jantar habitual', meal: 'jantar', items: [{ fid: 'salmao', qty: 180 }, { fid: 'aspargos', qty: 150 }, { fid: 'shimeji', qty: 100 }] }
+    ];
+    const profile = { sex: 'm', age: 37, h: 178, w: 92, act: 'alto', kcalGoal: 2300, protGoal: 200, carbGoal: 200, fatGoal: 70, goal: 'Reduzir gordura, manter massa', adjust: 'fixa' };
+    const days = {};
+    const rnd = n => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+    const mk = (fid, qty, meal) => {
+      const fo = foods.find(x => x.id === fid);
+      return { id: this.uid(), fid, name: fo.name, meal, qty, unit: fo.unit, st: fo.st, base: { per: fo.per, kcal: fo.kcal, p: fo.p, c: fo.c, f: fo.f } };
+    };
+    const push = (day, mealId) => {
+      const sm = savedMeals.find(m => m.id === mealId);
+      sm.items.forEach(it => day.entries.push(mk(it.fid, it.qty, sm.meal)));
+    };
+    const now = new Date();
+    for (let i = 34; i >= 1; i--) {
+      const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+      const k = this.key(dt), dow = dt.getDay(), rn = rnd(i);
+      const d = this.blank(); d.demo = true;
+      d.w = Math.round((93.2 - (34 - i) * 0.032 + (rn - 0.5) * 0.7) * 10) / 10;
+      d.steps = Math.round(8600 + rn * 6200);
+      d.active = Math.round(700 + rn * 360 - (dow === 0 ? 230 : 0));
+      const plan = dow === 0 ? ['m_cafe', 'm_almoco', 'm_jantar'] : ['m_cafe', 'm_shake', 'm_almoco', 'm_lanche', 'm_jantar'];
+      plan.forEach(id => push(d, id));
+      if (rn > 0.72) d.entries.push(mk('chocolate', 25, 'outros'));
+      if (dow !== 0) {
+        const t = templates[i % templates.length];
+        const bump = Math.floor((34 - i) / 12) * 2.5;
+        d.workout = {
+          name: t.name, tid: t.id, done: true, min: Math.round(52 + rn * 18), rpe: 6 + Math.round(rn * 2), note: '',
+          ex: t.ids.map(id => {
+            const e = exercises.find(x => x.id === id);
+            const w = Math.max(0, e.last.w - 2.5 + bump);
+            return { id: e.id, name: e.name, group: e.group, unit: 'kg', note: '', sets: Array.from({ length: e.last.sets }, (_, j) => ({ w: w, r: Math.max(1, e.last.r - j), d: true })) };
+          })
+        };
+        d.wkcal = Math.round(350 + rn * 130);
+        d.acts = [{ id: this.uid(), type: 'Musculação', min: d.workout.min, kcal: d.wkcal, int: 'moderada', note: '' }];
+        if (dow === 2 || dow === 4) d.acts.push({ id: this.uid(), type: 'Aula de tênis', min: 90, kcal: Math.round(420 + rn * 90), int: 'moderada', note: '' });
+      }
+      days[k] = d;
+    }
+    Object.keys(days).sort().forEach(kk => {
+      const wko = days[kk].workout; if (!wko) return;
+      wko.ex.forEach(ex => {
+        const src = exercises.find(x => x.id === ex.id); if (!src || !ex.sets.length) return;
+        let best = ex.sets[0];
+        ex.sets.forEach(s => { if (s.w > best.w) best = s; });
+        src.last = { w: best.w, r: best.r, sets: ex.sets.length };
+        src.used = this.parseK(kk).getTime();
+      });
+    });
+    const tk = this.key(now); const td = this.blank(); td.demo = true; td.w = 92.2;
+    push(td, 'm_cafe'); days[tk] = td;
+    return { v: 1, profile, foods, exercises, templates, savedMeals, days, settings: { theme: null } };
+  }
+
+  /* ---------- theme ---------- */
+  isDark() { const s = this.state.data.settings || {}; return s.theme ? s.theme === 'escuro' : this.props.theme === 'escuro'; }
+  applyTheme() {
+    const r = document.documentElement.style;
+    const dark = {
+      '--color-bg': '#191817', '--color-surface': '#282625', '--color-text': '#f2efec',
+      '--color-divider': 'rgba(242,239,236,0.22)', '--color-accent': '#62c5ee', '--color-accent-2': '#ff90b1',
+      '--color-accent-100': '#0a303e', '--color-accent-300': '#99e0ff', '--color-accent-700': '#99e0ff',
+      '--color-accent-800': '#cbeeff', '--color-accent-2-100': '#4b1528', '--color-accent-2-800': '#ffdee6',
+      '--color-neutral-100': '#f8f4f4', '--color-neutral-900': '#0d0c0c'
+    };
+    if (this.isDark()) Object.keys(dark).forEach(k => r.setProperty(k, dark[k]));
+    else Object.keys(dark).forEach(k => r.removeProperty(k));
+    document.body.style.background = 'var(--color-bg)';
+  }
+  componentDidMount() { this.applyTheme(); }
+  componentDidUpdate() { this.applyTheme(); }
+
+  /* ---------- food actions ---------- */
+  suggestMeal() { const h = new Date().getHours(); return h < 10 ? 'cafe' : h < 15 ? 'almoco' : h < 18 ? 'lanche' : h < 22 ? 'jantar' : 'outros'; }
+  curMeal() { return this.state.mealSel || this.suggestMeal(); }
+  addFood(fid, mult) {
+    const fo = this.food(fid); if (!fo) return;
+    const qty = this.r1((fo.lastQty || fo.per || 1) * (mult || 1));
+    this.addEntry(fid, qty, this.curMeal());
+  }
+  addEntry(fid, qty, meal) {
+    const k = this.state.date; const q = this.num(qty);
+    this.mut(d => {
+      const fo = d.foods.find(f => f.id === fid); if (!fo) return d;
+      const day = this.ensure(d, k);
+      day.entries.push({ id: this.uid(), fid, name: fo.name, meal, qty: q, unit: fo.unit, st: fo.st, base: { per: fo.per, kcal: fo.kcal, p: fo.p, c: fo.c, f: fo.f } });
+      fo.lastQty = q; fo.used = Date.now();
+      return d;
+    }, this.food(fid).name + ' · ' + this.f0(this.macros(this.food(fid), q).kcal) + ' kcal', true);
+  }
+  applySaved(id) {
+    const sm = this.state.data.savedMeals.find(m => m.id === id); if (!sm) return;
+    const k = this.state.date;
+    this.mut(d => {
+      const day = this.ensure(d, k);
+      sm.items.forEach(it => {
+        const fo = d.foods.find(f => f.id === it.fid); if (!fo) return;
+        day.entries.push({ id: this.uid(), fid: fo.id, name: fo.name, meal: sm.meal || this.curMeal(), qty: it.qty, unit: fo.unit, st: fo.st, base: { per: fo.per, kcal: fo.kcal, p: fo.p, c: fo.c, f: fo.f } });
+      });
+      return d;
+    }, sm.name + ' adicionada', true);
+    this.setState({ modal: null });
+  }
+  copyDay() {
+    const k = this.state.date, prev = this.shiftK(k, -1);
+    const src = this.day(prev);
+    if (!src.entries || !src.entries.length) { this.msg('O dia anterior não tem alimentação registrada'); return; }
+    this.mut(d => {
+      const day = this.ensure(d, k);
+      src.entries.forEach(e => day.entries.push(Object.assign({}, this.clone(e), { id: this.uid() })));
+      return d;
+    }, 'Alimentação de ontem copiada (' + src.entries.length + ' itens)', true);
+    this.setState({ modal: null });
+  }
+  copyMeal(mid) {
+    const prev = this.shiftK(this.state.date, -1);
+    const src = (this.day(prev).entries || []).filter(e => e.meal === mid);
+    if (!src.length) { this.msg('Ontem não tem essa refeição registrada'); return; }
+    this.mut(d => {
+      const day = this.ensure(d, this.state.date);
+      src.forEach(e => day.entries.push(Object.assign({}, this.clone(e), { id: this.uid() })));
+      return d;
+    }, src.length + ' itens copiados de ontem', true);
+  }
+  setEntryQty(id, qty) {
+    const q = this.num(qty);
+    this.mut(d => {
+      const day = this.ensure(d, this.state.date);
+      const e = day.entries.find(x => x.id === id); if (e) { e.qty = q; const fo = d.foods.find(f => f.id === e.fid); if (fo) fo.lastQty = q; }
+      return d;
+    }, 'Quantidade atualizada', true);
+  }
+  dupEntry(id) {
+    this.mut(d => {
+      const day = this.ensure(d, this.state.date);
+      const e = day.entries.find(x => x.id === id);
+      if (e) day.entries.push(Object.assign({}, this.clone(e), { id: this.uid() }));
+      return d;
+    }, 'Registro duplicado', true);
+  }
+  delEntry(id) {
+    this.mut(d => {
+      const day = this.ensure(d, this.state.date);
+      day.entries = day.entries.filter(x => x.id !== id);
+      return d;
+    }, 'Registro excluído', true);
+  }
+  saveMealCombo(mid, name) {
+    const entries = (this.day(this.state.date).entries || []).filter(e => e.meal === mid);
+    if (!entries.length) { this.msg('Essa refeição está vazia'); return; }
+    this.mut(d => {
+      d.savedMeals.push({ id: 'sm_' + this.uid(), name: name || 'Refeição salva', meal: mid, items: entries.map(e => ({ fid: e.fid, qty: e.qty })) });
+      return d;
+    }, 'Refeição salva', true);
+  }
+
+  /* ---------- workout actions ---------- */
+  startWorkout(tid) {
+    const t = tid ? this.state.data.templates.find(x => x.id === tid) : null;
+    this.mut(d => {
+      const day = this.ensure(d, this.state.date);
+      day.workout = {
+        name: t ? t.name : 'Treino livre', tid: t ? t.id : null, done: false, min: null, rpe: null, note: '',
+        ex: (t ? t.ids : []).map(id => { const e = d.exercises.find(x => x.id === id); return { id: e.id, name: e.name, group: e.group, unit: e.unit || 'kg', note: '', sets: [] }; })
+      };
+      return d;
+    }, 'Treino iniciado');
+    this.setState({ tab: 'treino', modal: null });
+  }
+  repeatWorkout() {
+    const days = this.state.data.days;
+    const keys = Object.keys(days).filter(k => k < this.state.date && days[k].workout && days[k].workout.ex && days[k].workout.ex.length).sort();
+    if (!keys.length) { this.msg('Nenhum treino anterior para repetir'); return; }
+    const src = days[keys[keys.length - 1]].workout;
+    this.mut(d => {
+      const day = this.ensure(d, this.state.date);
+      day.workout = { name: src.name, tid: src.tid, done: false, min: null, rpe: null, note: '', ex: src.ex.map(e => ({ id: e.id, name: e.name, group: e.group, unit: e.unit || 'kg', note: '', sets: (e.sets || []).map(s => ({ w: s.w, r: s.r, d: false })) })) };
+      return d;
+    }, 'Último treino copiado: ' + src.name, true);
+    this.setState({ tab: 'treino', modal: null });
+  }
+  wmut(fn, msg, undo) {
+    this.mut(d => { const day = this.ensure(d, this.state.date); if (!day.workout) return d; fn(day.workout, d); return d; }, msg, undo);
+  }
+  addSet(i) {
+    this.wmut(w => {
+      const ex = w.ex[i]; if (!ex) return;
+      const last = ex.sets[ex.sets.length - 1];
+      const hist = (this.state.data.exercises.find(x => x.id === ex.id) || {}).last || { w: 0, r: 10 };
+      ex.sets.push(last ? { w: last.w, r: last.r, d: false } : { w: hist.w, r: hist.r, d: false });
+    });
+  }
+  repeatSet(i) {
+    this.wmut(w => {
+      const ex = w.ex[i]; if (!ex) return;
+      const last = ex.sets[ex.sets.length - 1];
+      const hist = (this.state.data.exercises.find(x => x.id === ex.id) || {}).last || { w: 0, r: 10 };
+      if (last) { last.d = true; ex.sets.push({ w: last.w, r: last.r, d: false }); }
+      else for (let j = 0; j < (hist.sets || 3); j++) ex.sets.push({ w: hist.w, r: Math.max(1, hist.r - j), d: false });
+    });
+  }
+  setVal(i, j, f, v) { this.wmut(w => { const s = w.ex[i] && w.ex[i].sets[j]; if (s) s[f] = this.num(v); }); }
+  toggleSet(i, j) { this.wmut(w => { const s = w.ex[i] && w.ex[i].sets[j]; if (s) s.d = !s.d; }); }
+  delSet(i, j) { this.wmut(w => { if (w.ex[i]) w.ex[i].sets.splice(j, 1); }, 'Série removida', true); }
+  delEx(i) { this.wmut(w => { w.ex.splice(i, 1); }, 'Exercício removido', true); }
+  addEx(id) {
+    this.wmut((w, d) => {
+      const e = d.exercises.find(x => x.id === id); if (!e) return;
+      w.ex.push({ id: e.id, name: e.name, group: e.group, unit: e.unit || 'kg', note: '', sets: [] });
+      e.used = Date.now();
+    }, 'Exercício adicionado');
+    this.setState({ modal: null });
+  }
+  finishWorkout() {
+    const dr = this.state.draft;
+    this.mut(d => {
+      const day = this.ensure(d, this.state.date); if (!day.workout) return d;
+      const w = day.workout;
+      w.done = true;
+      w.min = this.nn(dr.fmin) !== null ? this.nn(dr.fmin) : w.min;
+      w.rpe = dr.frpe || w.rpe; w.note = dr.fnote || '';
+      const kc = this.nn(dr.fkcal);
+      if (kc !== null) day.wkcal = kc;
+      w.ex.forEach(ex => {
+        const src = d.exercises.find(x => x.id === ex.id); if (!src) return;
+        const done = (ex.sets || []).filter(s => this.num(s.r) > 0);
+        if (!done.length) return;
+        let best = done[0];
+        done.forEach(s => { if (this.num(s.w) > this.num(best.w)) best = s; });
+        src.last = { w: this.num(best.w), r: this.num(best.r), sets: done.length };
+        src.used = Date.now();
+      });
+      const found = w.ex.length && !day.acts.some(a => a.type === 'Musculação');
+      if (found) day.acts.push({ id: this.uid(), type: 'Musculação', min: w.min, kcal: day.wkcal, int: 'moderada', note: '' });
+      return d;
+    }, 'Treino salvo', true);
+    this.setState({ modal: null, draft: {} });
+  }
+  delWorkout() { this.mut(d => { const day = this.ensure(d, this.state.date); day.workout = null; return d; }, 'Treino excluído', true); }
+  quickWorkout(d, tid) {
+    const t = d.templates.find(x => x.id === tid); if (!t) return;
+    const day = this.ensure(d, this.state.date);
+    day.workout = {
+      name: t.name, tid: t.id, done: true, min: this.nn(this.state.draft.qmin) || 60, rpe: null, note: '',
+      ex: t.ids.map(id => {
+        const e = d.exercises.find(x => x.id === id);
+        return { id: e.id, name: e.name, group: e.group, unit: e.unit || 'kg', note: '', sets: Array.from({ length: e.last.sets || 3 }, (_, j) => ({ w: e.last.w, r: Math.max(1, e.last.r - j), d: true })) };
+      })
+    };
+  }
+
+  /* ---------- day fields ---------- */
+  setDay(fields, msg) {
+    this.mut(d => { const day = this.ensure(d, this.state.date); Object.keys(fields).forEach(k => { day[k] = fields[k]; }); return d; }, msg, true);
+  }
+  saveQuick() {
+    const dr = this.state.draft;
+    this.mut(d => {
+      const day = this.ensure(d, this.state.date);
+      const w = this.nn(dr.qw); if (w !== null) day.w = w;
+      const a = this.nn(dr.qa); if (a !== null) day.active = a;
+      const wk = this.nn(dr.qwk); if (wk !== null) day.wkcal = wk;
+      const s = this.nn(dr.qs); if (s !== null) day.steps = s;
+      if (dr.qrep) {
+        const src = d.days[this.shiftK(this.state.date, -1)];
+        if (src && src.entries) src.entries.forEach(e => day.entries.push(Object.assign({}, this.clone(e), { id: this.uid() })));
+      }
+      if (dr.qtpl) this.quickWorkout(d, dr.qtpl);
+      return d;
+    }, 'Dia salvo', true);
+    this.setState({ modal: null, draft: {} });
+  }
+  saveWeight() {
+    const dr = this.state.draft;
+    const w = this.nn(dr.w);
+    if (w === null) { this.msg('Informe o peso'); return; }
+    this.setDay({ w: w, bf: this.nn(dr.bf), waist: this.nn(dr.waist), note: dr.note || '' }, 'Peso ' + this.f1(w) + ' kg salvo');
+    this.setState({ modal: null, draft: {} });
+  }
+  saveWatch() {
+    const dr = this.state.draft;
+    this.setDay({ active: this.nn(dr.active), steps: this.nn(dr.steps), total: this.nn(dr.total), stand: this.nn(dr.stand) }, 'Dados do Watch salvos');
+  }
+  saveAct() {
+    const dr = this.state.draft;
+    if (this.nn(dr.amin) === null && this.nn(dr.akcal) === null) { this.msg('Informe duração ou calorias'); return; }
+    this.mut(d => {
+      const day = this.ensure(d, this.state.date);
+      day.acts.push({ id: this.uid(), type: dr.atype || 'Aula de tênis', min: this.nn(dr.amin), kcal: this.nn(dr.akcal), int: dr.aint || 'moderada', note: dr.anote || '' });
+      return d;
+    }, 'Atividade registrada', true);
+    this.setState({ draft: Object.assign({}, this.state.draft, { amin: '', akcal: '', anote: '' }) });
+  }
+  delAct(id) { this.mut(d => { const day = this.ensure(d, this.state.date); day.acts = day.acts.filter(a => a.id !== id); return d; }, 'Atividade removida', true); }
+
+  /* ---------- foods / exercises crud ---------- */
+  saveFoodForm() {
+    const dr = this.state.draft, id = this.state.foodId;
+    if (!dr.nname) { this.msg('Informe o nome'); return; }
+    const rec = { name: dr.nname, unit: dr.nunit || 'g', per: this.num(dr.nper) || 100, kcal: this.num(dr.nkcal), p: this.num(dr.np), c: this.num(dr.nc), f: this.num(dr.nf), st: dr.nst || null };
+    this.mut(d => {
+      if (id) { const fo = d.foods.find(f => f.id === id); if (fo) Object.assign(fo, rec, { est: false }); }
+      else d.foods.push(Object.assign({ id: 'cf_' + this.uid(), fav: true, lastQty: rec.per, est: false, used: Date.now() }, rec));
+      return d;
+    }, id ? 'Alimento atualizado' : 'Produto cadastrado', true);
+    this.setState({ modal: null, draft: {}, foodId: null });
+  }
+  newExercise() {
+    const dr = this.state.draft;
+    if (!dr.exname) { this.msg('Informe o nome do exercício'); return; }
+    const id = 'ce_' + this.uid();
+    this.mut(d => { d.exercises.push({ id, name: dr.exname, group: dr.exgroup || 'Peito', unit: 'kg', fav: true, last: { w: 0, r: 10, sets: 3 }, used: Date.now() }); return d; }, 'Exercício criado');
+    setTimeout(() => { if (this.state.exTarget === 'sheet') this.sheetAdd(id); else this.addEx(id); }, 0);
+    this.setState({ draft: Object.assign({}, this.state.draft, { exname: '' }) });
+  }
+  toggleFav(id) { this.mut(d => { const fo = d.foods.find(f => f.id === id); if (fo) fo.fav = !fo.fav; return d; }); }
+
+  /* ---------- sheets ---------- */
+  newSheet() {
+    const id = 't_' + this.uid();
+    this.mut(d => { d.templates.push({ id, name: 'Nova ficha', ids: [] }); return d; }, 'Ficha criada');
+    this.setState({ modal: 'sheet', sheetId: id, draft: { sname: 'Nova ficha' } });
+  }
+  smut(fn, msg, undo) { this.mut(d => { const t = d.templates.find(x => x.id === this.state.sheetId); if (t) fn(t, d); return d; }, msg, undo); }
+  sheetAdd(id) { this.smut((t, d) => { if (t.ids.indexOf(id) < 0) t.ids.push(id); }, 'Exercício na ficha'); this.setState({ modal: 'sheet' }); }
+  sheetMove(i, dir) { this.smut(t => { const j = i + dir; if (j < 0 || j >= t.ids.length) return; const a = t.ids[i]; t.ids[i] = t.ids[j]; t.ids[j] = a; }); }
+  sheetDel(i) { this.smut(t => { t.ids.splice(i, 1); }, 'Removido da ficha', true); }
+  copySheet() {
+    const t = this.state.data.templates.find(x => x.id === this.state.sheetId); if (!t) return;
+    const id = 't_' + this.uid();
+    this.mut(d => { d.templates.push({ id, name: t.name + ' (cópia)', ids: t.ids.slice() }); return d; }, 'Ficha copiada', true);
+    this.setState({ sheetId: id, draft: { sname: t.name + ' (cópia)' } });
+  }
+  delSheet() {
+    this.mut(d => { d.templates = d.templates.filter(x => x.id !== this.state.sheetId); return d; }, 'Ficha excluída', true);
+    this.setState({ modal: null, sheetId: null });
+  }
+
+  /* ---------- export / import ---------- */
+  dl(name, text, mime) {
+    try {
+      const b = new Blob([text], { type: mime });
+      const u = URL.createObjectURL(b);
+      const a = document.createElement('a');
+      a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 3000);
+      this.msg('Arquivo gerado: ' + name);
+    } catch (e) { this.msg('Exportação não permitida neste ambiente'); }
+  }
+  expJson() { this.dl('diario-' + this.today() + '.json', JSON.stringify(this.state.data, null, 2), 'application/json'); }
+  expCsvDays() {
+    const days = this.state.data.days;
+    const rows = [['data', 'peso_kg', 'media7d', 'kcal', 'proteina_g', 'carbo_g', 'gordura_g', 'kcal_ativas', 'kcal_treino', 'passos', 'gasto_estimado', 'balanco', 'treino', 'volume_kg', 'series'].join(',')];
+    Object.keys(days).sort().forEach(k => {
+      const d = days[k], t = this.totals(d), sp = this.spend(k), v = this.vol(d.workout);
+      const ma = this.ma7(k);
+      rows.push([k, d.w || '', ma ? this.r1(ma) : '', this.r0(t.kcal), this.r0(t.p), this.r0(t.c), this.r0(t.f), d.active === null ? '' : d.active, d.wkcal === null ? '' : d.wkcal, d.steps === null ? '' : d.steps, this.r0(sp.total), this.r0(t.kcal - sp.total), d.workout ? '"' + d.workout.name + '"' : '', this.r0(v.v), v.sets].join(','));
+    });
+    this.dl('diario-dias-' + this.today() + '.csv', rows.join('\n'), 'text/csv');
+  }
+  expCsvFood() {
+    const days = this.state.data.days;
+    const rows = [['data', 'refeicao', 'alimento', 'estado', 'quantidade', 'unidade', 'kcal', 'proteina_g', 'carbo_g', 'gordura_g'].join(',')];
+    Object.keys(days).sort().forEach(k => (days[k].entries || []).forEach(e => {
+      const m = this.entM(e);
+      rows.push([k, e.meal, '"' + e.name + '"', e.st || '', e.qty, e.unit, this.r0(m.kcal), this.r1(m.p), this.r1(m.c), this.r1(m.f)].join(','));
+    }));
+    this.dl('diario-alimentos-' + this.today() + '.csv', rows.join('\n'), 'text/csv');
+  }
+  importJson(ev) {
+    const f = ev.target.files && ev.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try {
+        const j = JSON.parse(rd.result);
+        if (!j || !j.profile || !j.days || !j.foods) throw new Error('formato');
+        this.save(j); this.setState({ data: j }); this.msg('Backup restaurado');
+      } catch (e) { this.msg('Arquivo inválido — nada foi alterado'); }
+    };
+    rd.onerror = () => this.msg('Não foi possível ler o arquivo');
+    rd.readAsText(f);
+  }
+  wipeDemo() { this.mut(d => { Object.keys(d.days).forEach(k => { if (d.days[k].demo) delete d.days[k]; }); return d; }, 'Dados de demonstração apagados', true); }
+  wipeAll() {
+    const s = this.seed(); s.days = {}; s.settings = this.state.data.settings;
+    this.save(s); this.setState({ data: s, wipe: false, toast: { m: 'Todos os registros foram apagados', prev: null } }); this.arm();
+  }
+
+  /* ---------- draft helpers ---------- */
+  setD(k, v) { this.setState(s => ({ draft: Object.assign({}, s.draft, { [k]: v }) })); }
+  openQty(kind, id) {
+    if (kind === 'food') {
+      const fo = this.food(id);
+      this.setState({ modal: 'qty', foodId: id, editId: null, draft: { qty: fo.lastQty || fo.per, unit: fo.unit, st: fo.st || '' } });
+    } else {
+      const e = (this.day(this.state.date).entries || []).find(x => x.id === id);
+      if (!e) return;
+      this.setState({ modal: 'qty', editId: id, foodId: e.fid, draft: { qty: e.qty, unit: e.unit, st: e.st || '' } });
+    }
+  }
+
+  switchVariant(id) {
+    const st = this.state;
+    if (st.editId) {
+      this.mut(d => {
+        const day = this.ensure(d, st.date);
+        const e = day.entries.find(x => x.id === st.editId), fo = d.foods.find(f => f.id === id);
+        if (e && fo) { e.fid = fo.id; e.name = fo.name; e.st = fo.st; e.unit = fo.unit; e.base = { per: fo.per, kcal: fo.kcal, p: fo.p, c: fo.c, f: fo.f }; }
+        return d;
+      }, 'Estado do alimento alterado', true);
+      this.setState({ foodId: id });
+    } else {
+      const fo = this.food(id);
+      this.setState({ foodId: id, draft: Object.assign({}, st.draft, { unit: fo.unit }) });
+    }
+  }
+
+  /* ---------- charts ---------- */
+  chartWeight(keys) {
+    const raw = [], ma = [];
+    keys.forEach((k, i) => { const d = this.day(k); if (d.w) raw.push([i, d.w]); const m = this.ma7(k); if (m) ma.push([i, m]); });
+    if (!raw.length && !ma.length) return { raw: '', ma: '', pts: [], hi: '', lo: '', note: 'Sem pesos registrados neste período.' };
+    const all = raw.concat(ma).map(p => p[1]);
+    let lo = Math.min.apply(null, all) - 0.4, hi = Math.max.apply(null, all) + 0.4;
+    if (hi - lo < 1) { hi += 0.5; lo -= 0.5; }
+    const n = Math.max(1, keys.length - 1);
+    const X = i => 6 + i * (308 / n), Y = v => 8 + (hi - v) / (hi - lo) * 84;
+    const path = a => a.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ');
+    const last = ma.length ? ma[ma.length - 1][1] : raw[raw.length - 1][1];
+    return {
+      raw: path(raw), ma: path(ma), pts: raw.map(p => ({ x: X(p[0]).toFixed(1), y: Y(p[1]).toFixed(1) })),
+      hi: this.f1(hi) + ' kg', lo: this.f1(lo) + ' kg',
+      note: 'Linha cheia: média de 7 dias (' + this.f1(last) + ' kg). Pontos: pesagens do dia.'
+    };
+  }
+  chartKcal(keys) {
+    const vals = keys.map(k => this.totals(this.day(k)).kcal);
+    const goal = this.state.data.profile.kcalGoal;
+    const max = Math.max.apply(null, vals.concat([goal])) * 1.12 || 1;
+    const w = Math.max(1.5, 308 / keys.length - 1.4);
+    const bars = [];
+    vals.forEach((v, i) => {
+      if (v <= 0) return;
+      const h = v / max * 88;
+      bars.push({ x: (6 + i * (308 / keys.length)).toFixed(1), y: (100 - h).toFixed(1), w: w.toFixed(1), h: h.toFixed(1) });
+    });
+    const gy = 100 - goal / max * 88;
+    const logged = vals.filter(v => v > 0).length;
+    return { bars, goalY: gy.toFixed(1), labelY: Math.max(9, gy - 3).toFixed(1), goal: this.f0(goal), note: logged + ' de ' + keys.length + ' dias com alimentação registrada.' };
+  }
+  chartLoad(keys) {
+    const data = this.state.data;
+    const counts = {};
+    keys.forEach(k => { const wk = this.day(k).workout; if (wk) (wk.ex || []).forEach(e => { counts[e.id] = (counts[e.id] || 0) + 1; }); });
+    const ids = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+    const options = ids.map(id => { const e = data.exercises.find(x => x.id === id); return { id, name: e ? e.name : id }; });
+    const exId = this.state.chartEx && counts[this.state.chartEx] ? this.state.chartEx : (ids[0] || null);
+    if (!exId) return { path: '', pts: [], hi: '', lo: '', options, ex: '', note: 'Sem treinos registrados neste período.' };
+    const pts = [];
+    keys.forEach((k, i) => {
+      const wk = this.day(k).workout; if (!wk) return;
+      const ex = (wk.ex || []).find(e => e.id === exId); if (!ex) return;
+      let best = 0, vol = 0;
+      (ex.sets || []).forEach(s => { const kg = this.num(s.w), r = this.num(s.r); if (kg > best) best = kg; vol += kg * r; });
+      pts.push([i, best || vol / 10]);
+    });
+    if (!pts.length) return { path: '', pts: [], hi: '', lo: '', options, ex: exId, note: 'Sem séries registradas para este exercício.' };
+    const vals = pts.map(p => p[1]);
+    let lo = Math.min.apply(null, vals) - 5, hi = Math.max.apply(null, vals) + 5;
+    if (hi - lo < 5) { hi += 5; lo -= 5; }
+    if (lo < 0) lo = 0;
+    const n = Math.max(1, keys.length - 1);
+    const X = i => 6 + i * (308 / n), Y = v => 8 + (hi - v) / (hi - lo) * 84;
+    const name = (options.find(o => o.id === exId) || {}).name || '';
+    return {
+      path: pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' '),
+      pts: pts.map(p => ({ x: X(p[0]).toFixed(1), y: Y(p[1]).toFixed(1) })),
+      hi: this.f0(hi) + ' kg', lo: this.f0(lo) + ' kg', options, ex: exId,
+      note: name + ' · maior carga por treino (' + pts.length + ' treinos).'
+    };
+  }
+
+  /* ---------- render values ---------- */
+  renderVals() {
+    const st = this.state, data = st.data, p = data.profile, k = st.date, day = this.day(k);
+    const t = this.totals(day), goal = this.goalKcal(k), sp = this.spend(k);
+    const bigOn = this.props.bigTargets !== false;
+    const seg = (list, cur, pick) => list.map(o => ({ id: o.id, n: o.n, on: cur === o.id, onPick: () => pick(o.id) }));
+
+    /* progress bars */
+    const pctOf = (done, g) => {
+      const pc = g > 0 ? done / g * 100 : 0;
+      return { pct: Math.min(100, Math.max(0, pc)).toFixed(1), over: Math.min(60, Math.max(0, pc - 100)).toFixed(1) };
+    };
+    const cb = pctOf(t.kcal, goal), pb = pctOf(t.p, p.protGoal);
+    const bal = t.kcal - sp.total;
+    const balLabel = bal < -150 ? 'déficit estimado' : bal > 150 ? 'superávit estimado' : 'manutenção aproximada';
+    const balNote = (sp.mode === 'watch'
+      ? 'Gasto ≈ ' + this.f0(sp.b) + ' (basal Mifflin–St Jeor) + ' + this.f0(day.active) + ' ativas do Watch = ' + this.f0(sp.total) + ' kcal.'
+      : 'Sem calorias ativas do Watch: gasto ≈ ' + this.f0(sp.total) + ' kcal pelo nível de atividade. Estimativa.');
+
+    /* tiles */
+    const ma = this.ma7(k);
+    const tiles = [
+      { k: 'Peso', v: day.w ? this.f1(day.w) : '—', sub: ma ? 'média 7d ' + this.f1(ma) : 'toque para registrar', onTap: () => this.setState({ modal: 'weight', draft: { w: day.w || '', bf: day.bf || '', waist: day.waist || '', note: day.note || '' } }) },
+      { k: 'Kcal ativas', v: day.active !== null && day.active !== undefined ? this.f0(day.active) : '—', sub: 'Apple Watch', onTap: () => this.setState({ modal: 'watch', draft: { active: day.active === null ? '' : day.active, steps: day.steps === null ? '' : day.steps, total: day.total === null ? '' : day.total, stand: day.stand === null ? '' : day.stand, atype: 'Aula de tênis', aint: 'moderada' } }) },
+      { k: 'Passos', v: day.steps ? this.f0(day.steps) : '—', sub: 'do dia', onTap: () => this.setState({ modal: 'watch', draft: { active: day.active === null ? '' : day.active, steps: day.steps === null ? '' : day.steps, atype: 'Aula de tênis', aint: 'moderada' } }) },
+      { k: 'Carboidrato', v: this.f0(t.c) + ' g', sub: 'meta ' + p.carbGoal + ' g', onTap: () => this.setState({ tab: 'alim' }) },
+      { k: 'Gordura', v: this.f0(t.f) + ' g', sub: 'meta ' + p.fatGoal + ' g', onTap: () => this.setState({ tab: 'alim' }) },
+      { k: 'Treino', v: day.workout ? (day.workout.done ? 'feito' : 'aberto') : '—', sub: day.wkcal ? this.f0(day.wkcal) + ' kcal' : (day.workout ? day.workout.name : 'pendente'), onTap: () => this.setState({ tab: 'treino' }) }
+    ];
+
+    /* checklist */
+    const missing = [];
+    if (!day.w) missing.push({ label: 'Registrar peso', onTap: tiles[0].onTap });
+    if (day.active === null || day.active === undefined) missing.push({ label: 'Calorias ativas', onTap: tiles[1].onTap });
+    this.MEALS.slice(0, 4).forEach(m => { if (!this.mealT(day, m.id).n) missing.push({ label: 'Adicionar ' + m.s.toLowerCase(), onTap: () => this.setState({ modal: 'food', mealSel: m.id, pickTab: 'rec' }) }); });
+    if (!day.workout) missing.push({ label: 'Registrar treino', onTap: () => this.setState({ tab: 'treino' }) });
+    else if (!day.workout.done) missing.push({ label: 'Finalizar treino', onTap: () => this.setState({ modal: 'finish', draft: { fmin: day.workout.min || '', fkcal: day.wkcal || '', frpe: day.workout.rpe || 0 } }) });
+
+    /* meals */
+    const mealDigest = this.MEALS.map(m => {
+      const mt = this.mealT(day, m.id);
+      return { name: m.n, sub: mt.n ? this.f0(mt.kcal) + ' kcal · ' + this.f0(mt.p) + ' g P' : 'vazio', onAdd: () => this.setState({ modal: 'food', mealSel: m.id, pickTab: 'rec' }) };
+    });
+    const mealList = this.MEALS.map(m => {
+      const rows = (day.entries || []).filter(e => e.meal === m.id).map(e => {
+        const mm = this.entM(e);
+        return {
+          name: e.name + (e.st ? ' (' + e.st + ')' : ''), qty: this.f1(e.qty) + ' ' + e.unit,
+          kcal: this.f0(mm.kcal), p: this.f1(mm.p), onTap: () => this.openQty('entry', e.id)
+        };
+      });
+      const mt = this.mealT(day, m.id);
+      return {
+        name: m.n, sub: mt.n ? this.f0(mt.kcal) + ' kcal · ' + this.f0(mt.p) + ' g P' : '—', empty: !rows.length, rows,
+        onAdd: () => this.setState({ modal: 'food', mealSel: m.id, pickTab: 'rec' }),
+        onCopy: () => this.copyMeal(m.id),
+        onSave: () => this.setState({ modal: 'savemeal', mealSel: m.id, draft: { mname: m.n + ' habitual' } })
+      };
+    });
+
+    /* 7-day averages */
+    let s7k = 0, s7p = 0, n7 = 0;
+    for (let i = 0; i < 7; i++) { const dd = this.day(this.shiftK(k, -i)); const tt = this.totals(dd); if (tt.kcal > 0) { s7k += tt.kcal; s7p += tt.p; n7++; } }
+
+    /* picker */
+    const foods = data.foods.slice();
+    let pickList;
+    if (st.pickTab === 'rec') pickList = foods.filter(f => f.used).sort((a, b) => b.used - a.used).slice(0, 14);
+    else if (st.pickTab === 'fav') pickList = foods.filter(f => f.fav);
+    else if (st.pickTab === 'busca') { const q = this.norm(st.pickQ); pickList = q ? foods.filter(f => this.norm(f.name).indexOf(q) >= 0).slice(0, 30) : foods.slice(0, 30); }
+    else pickList = [];
+    if (st.pickTab === 'rec' && !pickList.length) pickList = foods.filter(f => f.fav);
+    const pickRows = pickList.map(f => {
+      const mm = this.macros(f, f.lastQty || f.per);
+      return {
+        name: f.name + (f.st ? ' (' + f.st + ')' : ''),
+        sub: this.f1(f.lastQty || f.per) + ' ' + f.unit + ' · ' + this.f0(mm.kcal) + ' kcal · ' + this.f1(mm.p) + ' g P' + (f.est ? ' · estimativa' : ''),
+        onAdd: () => this.addFood(f.id, 1),
+        onHalf: e => { e.stopPropagation(); this.addFood(f.id, 0.5); },
+        onDouble: e => { e.stopPropagation(); this.addFood(f.id, 2); },
+        onEdit: e => { e.stopPropagation(); this.openQty('food', f.id); }
+      };
+    });
+    const savedRows = data.savedMeals.map(m => {
+      let kc = 0, pr = 0;
+      m.items.forEach(it => { const fo = this.food(it.fid); if (fo) { const mm = this.macros(fo, it.qty); kc += mm.kcal; pr += mm.p; } });
+      return { name: m.name, sub: m.items.length + ' itens · ' + this.f0(kc) + ' kcal · ' + this.f0(pr) + ' g P', onAdd: () => this.applySaved(m.id), onDel: () => this.mut(d => { d.savedMeals = d.savedMeals.filter(x => x.id !== m.id); return d; }, 'Refeição excluída', true) };
+    });
+
+    /* qty modal */
+    const qf = st.foodId ? this.food(st.foodId) : null;
+    const qEntry = st.editId ? (day.entries || []).find(x => x.id === st.editId) : null;
+    const qBase = qEntry ? qEntry.base : (qf || { per: 100, kcal: 0, p: 0, c: 0, f: 0 });
+    const qm = this.macros(qBase, st.draft.qty);
+    const bumpQty = mult => this.setD('qty', this.r1(this.num(st.draft.qty) * mult));
+    const stepQty = dir => { const u = st.draft.unit; const step = u === 'g' || u === 'ml' ? 10 : 1; this.setD('qty', Math.max(0, this.r1(this.num(st.draft.qty) + dir * step))); };
+    const qVar = qf && qf.vkey ? data.foods.filter(f => f.vkey === qf.vkey) : [];
+    const variantSeg = qVar.map(v => ({ n: v.st ? v.st.charAt(0).toUpperCase() + v.st.slice(1) : 'Padrão', on: !!qf && qf.id === v.id, onPick: () => this.switchVariant(v.id) }));
+    const curSt = (qEntry && qEntry.st) || (qf && qf.st) || '';
+    const qty = {
+      title: qEntry ? qEntry.name : (qf ? qf.name : 'Quantidade'),
+      hasVariants: qVar.length > 1,
+      stateNote: qVar.length > 1 || !curSt ? '' : 'Valores de referência do alimento ' + curSt + '. Cru e cozido nunca são misturados.',
+      calc: this.f0(qm.kcal) + ' kcal · ' + this.f1(qm.p) + ' g proteína · ' + this.f1(qm.c) + ' g carbo · ' + this.f1(qm.f) + ' g gordura',
+      saveLabel: qEntry ? 'Salvar alteração' : 'Adicionar ao diário',
+      isEntry: !!qEntry, isFood: !qEntry && !!qf,
+      favLabel: qf && qf.fav ? 'Remover favorito' : 'Favoritar',
+      onHalf: () => bumpQty(0.5), onDouble: () => bumpQty(2), onPlus: () => stepQty(1), onMinus: () => stepQty(-1),
+      onSave: () => {
+        if (qEntry) { this.setEntryQty(qEntry.id, st.draft.qty); }
+        else if (qf) { this.addEntry(qf.id, st.draft.qty, this.curMeal()); }
+        this.setState({ modal: st.editId ? null : 'food', editId: null });
+      },
+      onDup: () => { this.dupEntry(st.editId); this.setState({ modal: null, editId: null }); },
+      onDel: () => { this.delEntry(st.editId); this.setState({ modal: null, editId: null }); },
+      onFav: () => this.toggleFav(st.foodId),
+      onEditFood: () => this.setState({ modal: 'newfood', draft: { nname: qf.name, nper: qf.per, nunit: qf.unit, nkcal: qf.kcal, np: qf.p, nc: qf.c, nf: qf.f, nst: qf.st || '' } })
+    };
+
+    /* workout */
+    const wk = day.workout;
+    const wv = this.vol(wk);
+    const sesEx = ((wk && wk.ex) || []).map((ex, i) => {
+      const hist = (data.exercises.find(x => x.id === ex.id) || {}).last || { w: 0, r: 0, sets: 0 };
+      let exVol = 0;
+      (ex.sets || []).forEach(s => { exVol += this.num(s.w) * this.num(s.r); });
+      return {
+        name: ex.name, group: ex.group, unit: ex.unit || 'kg',
+        hist: 'Último: ' + this.f1(hist.w) + ' kg × ' + hist.r + ' · ' + (hist.sets || 0) + ' séries',
+        volLabel: 'Volume do exercício: ' + this.f0(exVol) + ' kg',
+        repeatLabel: (ex.sets || []).length ? 'Repetir série anterior' : 'Trazer último treino',
+        onRepeat: () => this.repeatSet(i),
+        onAddSet: () => this.addSet(i),
+        onDel: () => this.delEx(i),
+        sets: (ex.sets || []).map((s, j) => ({
+          n: j + 1, w: s.w, r: s.r, mark: s.d ? '✓' : '○',
+          onW: e => this.setVal(i, j, 'w', e.target.value),
+          onR: e => this.setVal(i, j, 'r', e.target.value),
+          onDone: () => this.toggleSet(i, j),
+          onDel: () => this.delSet(i, j)
+        }))
+      };
+    });
+    const days = data.days;
+    const prevWK = Object.keys(days).filter(kk => kk < k && days[kk].workout).sort().pop();
+    const sheets = data.templates.map(tp => ({
+      name: tp.name, sub: tp.ids.length + ' exercícios · ' + tp.ids.map(id => { const e = data.exercises.find(x => x.id === id); return e ? e.group : ''; }).filter((v, i, a) => v && a.indexOf(v) === i).join(', '),
+      onStart: () => this.startWorkout(tp.id),
+      onEdit: () => this.setState({ modal: 'sheet', sheetId: tp.id, draft: { sname: tp.name } })
+    }));
+    const sheetT = data.templates.find(x => x.id === st.sheetId);
+    const sheetEx = ((sheetT && sheetT.ids) || []).map((id, i) => {
+      const e = data.exercises.find(x => x.id === id) || { name: id, group: '' };
+      return { name: e.name, group: e.group, onUp: () => this.sheetMove(i, -1), onDown: () => this.sheetMove(i, 1), onDel: () => this.sheetDel(i) };
+    });
+
+    /* exercise picker */
+    const exQ = this.norm(st.draft.exq);
+    const exList = data.exercises.slice().sort((a, b) => (b.used || 0) - (a.used || 0) || (b.fav ? 1 : 0) - (a.fav ? 1 : 0));
+    const exRows = (exQ ? exList.filter(e => this.norm(e.name).indexOf(exQ) >= 0 || this.norm(e.group).indexOf(exQ) >= 0) : exList).slice(0, 40).map(e => ({
+      name: e.name, sub: e.group + ' · último ' + this.f1(e.last.w) + ' kg × ' + e.last.r + ' (' + (e.last.sets || 0) + ' séries)',
+      onPick: () => { if (st.exTarget === 'sheet') this.sheetAdd(e.id); else this.addEx(e.id); }
+    }));
+
+    /* progress */
+    const keys = this.rangeKeys();
+    let sk = 0, sp2 = 0, nk = 0, wn = 0, sa = 0, na = 0, pg = 0;
+    keys.forEach(kk => {
+      const dd = this.day(kk), tt = this.totals(dd);
+      if (tt.kcal > 0) { sk += tt.kcal; sp2 += tt.p; nk++; if (tt.p >= p.protGoal * 0.95) pg++; }
+      if (dd.workout) wn++;
+      if (dd.active !== null && dd.active !== undefined) { sa += dd.active; na++; }
+    });
+    const maNow = this.ma7(this.today()), ma4 = this.ma7(this.shiftK(this.today(), -28));
+    const wNow = this.weightAt(this.today());
+    const pgTiles = [
+      { k: 'Peso atual', v: this.f1(wNow) + ' kg', sub: 'última pesagem' },
+      { k: 'Média 7 dias', v: maNow ? this.f1(maNow) + ' kg' : '—', sub: 'tendência real' },
+      { k: '4 semanas', v: maNow && ma4 ? (maNow - ma4 > 0 ? '+' : '') + this.f1(maNow - ma4) + ' kg' : '—', sub: 'média vs. média' },
+      { k: 'Kcal / dia', v: nk ? this.f0(sk / nk) : '—', sub: 'meta ' + this.f0(p.kcalGoal) },
+      { k: 'Proteína / dia', v: nk ? this.f0(sp2 / nk) + ' g' : '—', sub: pg + ' dias na meta' },
+      { k: 'Treinos', v: String(wn), sub: (keys.length >= 7 ? this.r1(wn / (keys.length / 7)) + ' por semana' : 'no período') },
+      { k: 'Kcal ativas', v: na ? this.f0(sa / na) : '—', sub: 'média do Watch' },
+      { k: 'Aderência', v: keys.length ? Math.round(nk / keys.length * 100) + '%' : '—', sub: nk + ' de ' + keys.length + ' dias' }
+    ];
+
+    const on = {}, keysOn = ['qw', 'qa', 'qwk', 'qs', 'qtpl', 'qty', 'unit', 'w', 'bf', 'waist', 'note', 'active', 'steps', 'total', 'stand', 'atype', 'amin', 'akcal', 'anote', 'fmin', 'fkcal', 'fnote', 'sname', 'mname', 'nname', 'nper', 'nunit', 'nkcal', 'np', 'nc', 'nf', 'exq', 'exname', 'exgroup'];
+    keysOn.forEach(kk => { on[kk] = e => this.setD(kk, e.target.value); });
+    const dv = {}; keysOn.forEach(kk => { dv[kk] = ''; });
+    Object.assign(dv, st.draft);
+    on.sname = e => { const v = e.target.value; this.setD('sname', v); this.smut(tp => { tp.name = v; }); };
+    on.pq = e => this.setState({ pickQ: e.target.value });
+    on.import = e => this.importJson(e);
+    const onP = {};
+    ['age', 'h', 'w', 'kcalGoal', 'protGoal', 'carbGoal', 'fatGoal'].forEach(kk => { onP[kk] = e => this.mut(d => { d.profile[kk] = this.num(e.target.value); return d; }); });
+    onP.goal = e => this.mut(d => { d.profile.goal = e.target.value; return d; });
+
+    const yd = this.day(this.shiftK(k, -1));
+    const finishV = this.vol(wk);
+
+    return {
+      /* shell */
+      isHoje: st.tab === 'hoje', isAlim: st.tab === 'alim', isTreino: st.tab === 'treino', isProg: st.tab === 'prog',
+      nav: { a: st.tab === 'hoje', b: st.tab === 'alim', c: st.tab === 'treino', d: st.tab === 'prog', onA: () => this.setState({ tab: 'hoje' }), onB: () => this.setState({ tab: 'alim' }), onC: () => this.setState({ tab: 'treino' }), onD: () => this.setState({ tab: 'prog' }) },
+      dateRel: this.relK(k), dateLabel: this.labelK(k),
+      showChecklist: this.props.showChecklist !== false && missing.length > 0,
+      missTitle: missing.length ? 'Falta apenas isto para completar o dia' : 'Dia completo',
+      missing: missing.slice(0, 5),
+
+      /* hoje */
+      bal: { value: (bal > 0 ? '+' : '−') + this.f0(Math.abs(bal)), label: balLabel, note: balNote },
+      cal: { done: this.f0(t.kcal), goal: this.f0(goal), left: this.f0(Math.max(0, goal - t.kcal)), pct: cb.pct, over: cb.over, leftLabel: t.kcal > goal ? this.f0(t.kcal - goal) + ' kcal acima da meta' : 'Restam ' + this.f0(goal - t.kcal) + ' kcal', goalNote: p.adjust === 'fixa' ? 'meta fixa' : 'meta ajustada pelo exercício' },
+      prot: { done: this.f0(t.p), goal: this.f0(p.protGoal), left: this.f0(Math.max(0, p.protGoal - t.p)), pct: pb.pct, over: pb.over, leftLabel: t.p >= p.protGoal ? 'Meta de proteína atingida' : 'Faltam ' + this.f0(p.protGoal - t.p) + ' g' },
+      tiles: tiles, carbLine: this.f0(t.c) + ' g carbo', fatLine: this.f0(t.f) + ' g gordura',
+      dblNote: !!(day.wkcal && day.active), dblNoteText: 'As ' + this.f0(day.wkcal) + ' kcal do treino já fazem parte das ' + this.f0(day.active) + ' kcal ativas do dia — o gasto soma apenas uma vez.',
+      workoutBtn: wk ? (wk.done ? 'Ver treino' : 'Continuar treino') : 'Iniciar treino',
+      mealDigest, mealList,
+      avg7: { kcal: n7 ? this.f0(s7k / n7) : '—', p: n7 ? this.f0(s7p / n7) : '—' },
+
+      /* treino */
+      ses: {
+        none: !wk, on: !!wk, name: wk ? wk.name : '', doneTag: !!(wk && wk.done),
+        sub: wk ? sesEx.length + ' exercícios · ' + wv.sets + ' séries · ' + this.f0(wv.v) + ' kg' : '',
+        ex: sesEx, finishLabel: wk && wk.done ? 'Atualizar resumo' : 'Finalizar treino',
+        volNote: 'Volume = peso × repetições, somado série por série. Serve só para comparar com você mesmo.'
+      },
+      sheets, sheetEx, sheetOpts: data.templates.map(tp => ({ id: tp.id, name: tp.name })),
+      lastWorkoutLabel: prevWK ? 'Último: ' + days[prevWK].workout.name + ' · ' + this.relK(prevWK) : 'Nenhum treino registrado ainda',
+      exsel: { title: st.exTarget === 'sheet' ? 'Exercício para a ficha' : 'Adicionar exercício' },
+      exRows, groups: this.GROUPS,
+      finishSummary: wk ? sesEx.length + ' exercícios · ' + finishV.sets + ' séries · ' + finishV.reps + ' repetições · volume ' + this.f0(finishV.v) + ' kg' : '',
+
+      /* progresso */
+      rg: {
+        a: st.range === 7, b: st.range === 30, c: st.range === 90, d: st.range === 'custom',
+        onA: () => this.setState({ range: 7 }), onB: () => this.setState({ range: 30 }), onC: () => this.setState({ range: 90 }),
+        onD: () => this.setState({ range: 'custom', from: st.from || this.shiftK(this.today(), -29), to: st.to || this.today() }),
+        from: st.from, to: st.to, onFrom: e => this.setState({ from: e.target.value }), onTo: e => this.setState({ to: e.target.value })
+      },
+      pgTiles, ch1: this.chartWeight(keys), ch2: this.chartKcal(keys),
+      ch3: Object.assign({}, this.chartLoad(keys), { onEx: e => this.setState({ chartEx: e.target.value }) }),
+
+      /* modals */
+      m: { quick: st.modal === 'quick', food: st.modal === 'food', qty: st.modal === 'qty', repeat: st.modal === 'repeat', weight: st.modal === 'weight', watch: st.modal === 'watch', exsel: st.modal === 'exsel', finish: st.modal === 'finish', sheet: st.modal === 'sheet', newfood: st.modal === 'newfood', savemeal: st.modal === 'savemeal', settings: st.modal === 'settings' },
+      d: dv, on, onP, prof: p,
+      ph: { w: day.w ? this.f1(day.w) : this.f1(this.weightAt(k)), active: yd.active ? String(yd.active) : '800', steps: yd.steps ? String(yd.steps) : '10000', wkcal: yd.wkcal ? String(yd.wkcal) : '400' },
+      quickRepeatLabel: st.draft.qrep ? '✓ Repetir alimentação de ontem' : 'Repetir alimentação de ontem',
+      quickRepeatNote: (yd.entries || []).length ? (yd.entries.length + ' itens de ' + this.relK(this.shiftK(k, -1)) + ' · ' + this.f0(this.totals(yd).kcal) + ' kcal') : 'Ontem não tem alimentação registrada',
+      mealSeg: this.MEALS.map(m => ({ n: m.s, on: this.curMeal() === m.id, onPick: () => this.setState({ mealSel: m.id }) })),
+      pickTabs: [{ id: 'rec', n: 'Recentes' }, { id: 'fav', n: 'Favoritos' }, { id: 'ref', n: 'Refeições' }, { id: 'busca', n: 'Buscar' }].map(o => ({ n: o.n, on: st.pickTab === o.id, onPick: () => this.setState({ pickTab: o.id }) })),
+      pick: { isSearch: st.pickTab === 'busca', q: st.pickQ },
+      pickRows: st.pickTab === 'ref' ? savedRows : pickRows,
+      pickEmpty: (st.pickTab === 'ref' ? savedRows : pickRows).length === 0,
+      savedMeals: savedRows, unitOpts: this.UNITS, actTypes: this.ATYPES,
+      stateSeg: variantSeg,
+      nfStateSeg: seg([{ id: '', n: 'Não se aplica' }, { id: 'cru', n: 'Cru' }, { id: 'cozido', n: 'Cozido' }, { id: 'pronto', n: 'Pronto' }], st.draft.nst || '', v => this.setD('nst', v)),
+      intSeg: seg([{ id: 'leve', n: 'Leve' }, { id: 'moderada', n: 'Moderada' }, { id: 'intensa', n: 'Intensa' }], st.draft.aint || 'moderada', v => this.setD('aint', v)),
+      rpeSeg: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => ({ n: String(n), on: this.num(st.draft.frpe) === n, onPick: () => this.setD('frpe', n) })),
+      actSeg: seg(this.ACTS, p.act, v => this.mut(d => { d.profile.act = v; return d; })),
+      adjOpts: this.ADJ.map(o => ({ n: o.n, sub: o.sub, on: p.adjust === o.id, onPick: () => this.mut(d => { d.profile.adjust = o.id; return d; }) })),
+      thm: { light: !this.isDark(), dark: this.isDark(), onLight: () => this.mut(d => { d.settings = Object.assign({}, d.settings, { theme: 'claro' }); return d; }), onDark: () => this.mut(d => { d.settings = Object.assign({}, d.settings, { theme: 'escuro' }); return d; }) },
+      qty, nf: { title: st.draft.nname && st.foodId ? 'Corrigir alimento' : 'Novo produto', saveLabel: st.foodId ? 'Salvar alimento' : 'Cadastrar produto' },
+      saveMealSub: 'Salva os itens de "' + ((this.MEALS.find(m => m.id === st.mealSel) || {}).n || '') + '" de hoje como uma refeição reutilizável.',
+      actList: (day.acts || []).map(a => ({ name: a.type, sub: (a.min ? a.min + ' min' : '') + (a.kcal ? ' · ' + this.f0(a.kcal) + ' kcal' : '') + (a.int ? ' · ' + a.int : ''), onDel: () => this.delAct(a.id) })),
+      ma7Label: ma ? this.f1(ma) + ' kg' : 'sem dados',
+      bmrLine: 'Metabolismo basal estimado: ' + this.f0(this.bmr(k)) + ' kcal (Mifflin–St Jeor, peso ' + this.f1(this.weightAt(k)) + ' kg). Estimativa, não medição.',
+      wipeLabel: st.wipe ? 'Cancelar' : 'Apagar tudo',
+      wipeArmed: st.wipe,
+      toast: { on: !!st.toast, m: st.toast ? st.toast.m : '', canUndo: !!(st.toast && st.toast.prev), onUndo: () => this.undo() },
+
+      /* actions */
+      act: {
+        settings: () => this.setState({ modal: 'settings', wipe: false }),
+        prev: () => this.setState({ date: this.shiftK(k, -1) }),
+        next: () => this.setState({ date: this.shiftK(k, 1) }),
+        close: () => this.setState({ modal: null, editId: null, wipe: false }),
+        stop: e => e.stopPropagation(),
+        quick: () => this.setState({ modal: 'quick', draft: { qw: day.w || '', qa: day.active === null ? '' : day.active, qwk: day.wkcal === null ? '' : day.wkcal, qs: day.steps === null ? '' : day.steps, qtpl: '', qrep: false } }),
+        food: () => this.setState({ modal: 'food', pickTab: 'rec', mealSel: st.mealSel || this.suggestMeal() }),
+        repeat: () => this.setState({ modal: 'repeat' }),
+        weight: () => this.setState({ modal: 'weight', draft: { w: day.w || '', bf: day.bf || '', waist: day.waist || '', note: day.note || '' } }),
+        watch: () => tiles[1].onTap(),
+        tennis: () => this.setState({ modal: 'watch', draft: { active: day.active === null ? '' : day.active, steps: day.steps === null ? '' : day.steps, atype: 'Aula de tênis', amin: 90, aint: 'moderada' } }),
+        startWorkout: () => { if (wk) this.setState({ tab: 'treino' }); else this.setState({ tab: 'treino' }); },
+        repeatWorkout: () => this.repeatWorkout(),
+        emptyWorkout: () => this.startWorkout(null),
+        newSheet: () => this.newSheet(),
+        exSel: () => this.setState({ modal: 'exsel', exTarget: 'session', draft: Object.assign({}, st.draft, { exq: '', exgroup: 'Peito' }) }),
+        sheetAddEx: () => this.setState({ modal: 'exsel', exTarget: 'sheet', draft: Object.assign({}, st.draft, { exq: '', exgroup: 'Peito' }) }),
+        newEx: () => this.newExercise(),
+        delWorkout: () => this.delWorkout(),
+        finish: () => this.setState({ modal: 'finish', draft: { fmin: (wk && wk.min) || '', fkcal: day.wkcal === null ? '' : day.wkcal, frpe: (wk && wk.rpe) || 0, fnote: (wk && wk.note) || '' } }),
+        saveFinish: () => this.finishWorkout(),
+        startSheet: () => this.startWorkout(st.sheetId),
+        copySheet: () => this.copySheet(),
+        delSheet: () => this.delSheet(),
+        saveDay: () => this.saveQuick(),
+        toggleRepeat: () => this.setD('qrep', !st.draft.qrep),
+        saveWeight: () => this.saveWeight(),
+        wMinus: () => this.setD('w', this.r1(this.num(st.draft.w || this.weightAt(k)) - 0.1)),
+        wPlus: () => this.setD('w', this.r1(this.num(st.draft.w || this.weightAt(k)) + 0.1)),
+        wSame: () => this.setD('w', yd.w || this.weightAt(k)),
+        saveWatch: () => this.saveWatch(),
+        saveAct: () => this.saveAct(),
+        copyDay: () => this.copyDay(),
+        newFood: () => this.setState({ modal: 'newfood', foodId: null, draft: { nname: '', nper: 100, nunit: 'g', nkcal: '', np: '', nc: '', nf: '', nst: '' } }),
+        saveFood: () => this.saveFoodForm(),
+        saveMeal: () => { this.saveMealCombo(st.mealSel, st.draft.mname); this.setState({ modal: null }); },
+        expJson: () => this.expJson(), expCsvDays: () => this.expCsvDays(), expCsvFood: () => this.expCsvFood(),
+        wipeDemo: () => this.wipeDemo(), wipeAsk: () => this.setState({ wipe: !st.wipe }), wipeAll: () => this.wipeAll()
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
